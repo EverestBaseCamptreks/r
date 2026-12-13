@@ -1,742 +1,1767 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="High on Summit offers premium trekking experiences in Nepal. Luxury Everest Base Camp, Annapurna Circuit, and more. Book your Himalayan adventure today.">
-  <meta name="keywords" content="Nepal trekking, Everest trek, Annapurna trek, luxury trekking, High on Summit, Himalayan adventure">
-  <meta name="author" content="High on Summit">
-  <meta property="og:title" content="High on Summit | Premium Trekking in Nepal">
-  <meta property="og:description" content="Luxury Himalayan treks with expert guides. Unforgettable journeys to Everest, Annapurna, and beyond.">
-  <title>High on Summit | Premium Trekking Nepal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXTREME ADVENTURE — Beyond the Summit</title>
+  <meta name="description" content="Independent mountain media & expeditions platform. The world's leading independent source for mountain news & expeditions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    /* ============================================================
+       RESET & VARIABLES
+    ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --black: #080B10;
+      --charcoal: #11151C;
+      --navy: #101D2B;
+      --white: #FFFFFF;
+      --yellow: #F5C542;
+      --red: #E53935;
+      --grey: #AAB3C0;
+      --grey-dark: #6b7a8a;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-alt: 'Manrope', sans-serif;
+      --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #ffffff;
-      color: #1a2c3e;
-      scroll-behavior: smooth;
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
       overflow-x: hidden;
+      line-height: 1.6;
+    }
+    img, video { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 28px;
     }
 
-    /* Premium color scheme: clean white, deep navy blues, subtle gradients */
-    :root {
-      --primary-dark: #0b2b3b;
-      --primary-blue: #1e5f7a;
-      --accent-gold: #c9a03d;
-      --light-bg: #f8fafc;
-      --glass-bg: rgba(255, 255, 255, 0.9);
-      --shadow-lg: 0 20px 35px -12px rgba(0,0,0,0.1);
+    .accent-line {
+      width: 60px;
+      height: 3px;
+      background: var(--red);
+      margin: 20px 0;
     }
+    .accent-line.center { margin: 20px auto; }
 
-    /* Scroll animations */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.4, 1), transform 0.9s ease;
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Sticky Navbar Glassmorphism */
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
     .navbar {
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 0; left: 0; width: 100%;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-      padding: 0.9rem 5%;
+      padding: 24px 0;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    .navbar.scrolled {
+      background: rgba(8, 11, 16, 0.85);
+      backdrop-filter: blur(20px);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      transition: all 0.3s;
+      justify-content: space-between;
     }
     .logo {
-      font-size: 1.8rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #0b2b3b, #1e5f7a);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: -0.5px;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1001;
     }
+    .logo-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--black);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .logo-text span { color: var(--yellow); }
+
     .nav-links {
       display: flex;
-      gap: 2rem;
       align-items: center;
-      flex-wrap: wrap;
+      gap: 36px;
     }
     .nav-links a {
-      text-decoration: none;
+      font-family: var(--font-alt);
       font-weight: 500;
-      color: #1e2f3a;
-      transition: 0.2s;
-      font-size: 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      color: var(--grey);
+      position: relative;
+      padding: 4px 0;
+      transition: color var(--transition);
     }
-    .nav-links a:hover {
-      color: #1e5f7a;
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--yellow);
+      transition: width var(--transition);
     }
-    .btn-cta-nav {
-      background: #1e5f7a;
-      padding: 0.5rem 1.3rem;
-      border-radius: 40px;
-      color: white !important;
-      font-weight: 600;
-      transition: 0.2s;
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-donate {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 10px 24px !important;
+      border-radius: 100px;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      letter-spacing: 0.04em;
+      transition: transform var(--transition), box-shadow var(--transition) !important;
     }
-    .btn-cta-nav:hover {
-      background: #0b2b3b;
-      transform: scale(1.02);
+    .nav-donate::after { display: none !important; }
+    .nav-donate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(229, 57, 53, 0.4);
     }
 
-    /* Hero Section Fullscreen */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 6px;
+      z-index: 1001;
+    }
+    .hamburger span {
+      width: 26px; height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ============================================================
+       HERO — CINEMATIC MOUNTAIN ANIMATION
+    ============================================================ */
     .hero {
       position: relative;
       height: 100vh;
       min-height: 700px;
-      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)), url('https://images.pexels.com/photos/5728971/pexels-photo-5728971.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
-      background-attachment: fixed;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      color: white;
     }
+
+    .hero-sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0a1628 0%, #1a2a44 40%, #2d4a6b 70%, #4a6a8a 100%);
+      z-index: 0;
+    }
+
+    /* Parallax mountain layers built with CSS clip-path (no broken SVGs) */
+    .mountain-layer {
+      position: absolute;
+      bottom: 0;
+      width: 120%;
+      left: -10%;
+      z-index: 2;
+      will-change: transform;
+    }
+    .layer-back {
+      height: 65%;
+      background: linear-gradient(180deg, transparent 0%, #1a2a44 40%, #243a5c 100%);
+      clip-path: polygon(0% 100%, 0% 60%, 10% 45%, 18% 55%, 28% 40%, 38% 52%, 48% 30%, 58% 48%, 68% 28%, 78% 45%, 88% 32%, 96% 50%, 100% 42%, 100% 100%);
+      opacity: 0.75;
+      filter: blur(1.5px);
+      bottom: 120px;
+    }
+    .layer-mid {
+      height: 55%;
+      background: linear-gradient(180deg, transparent 0%, #101D2B 35%, #16283c 100%);
+      clip-path: polygon(0% 100%, 0% 55%, 8% 40%, 16% 52%, 25% 35%, 35% 48%, 45% 25%, 55% 42%, 65% 22%, 75% 40%, 85% 28%, 93% 45%, 100% 35%, 100% 100%);
+      bottom: 60px;
+    }
+    .layer-front {
+      height: 45%;
+      background: linear-gradient(180deg, transparent 0%, #0b1620 30%, #070d14 100%);
+      clip-path: polygon(0% 100%, 0% 60%, 10% 45%, 20% 58%, 30% 38%, 40% 52%, 50% 32%, 60% 48%, 70% 30%, 80% 46%, 90% 35%, 100% 50%, 100% 100%);
+      bottom: 0;
+    }
+
+    .snow-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .clouds {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.09) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(30px);
+      animation: cloudDrift linear infinite;
+    }
+    .cloud:nth-child(1) { width: 400px; height: 120px; top: 15%; left: -400px; animation-duration: 60s; }
+    .cloud:nth-child(2) { width: 600px; height: 160px; top: 30%; left: -600px; animation-duration: 80s; animation-delay: -20s; opacity: 0.6; }
+    .cloud:nth-child(3) { width: 350px; height: 100px; top: 50%; left: -350px; animation-duration: 50s; animation-delay: -10s; }
+    .cloud:nth-child(4) { width: 500px; height: 140px; top: 10%; left: -500px; animation-duration: 70s; animation-delay: -40s; opacity: 0.5; }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 700px)); }
+    }
+
+    .climber {
+      position: absolute;
+      z-index: 4;
+      width: 30px;
+      height: 50px;
+      bottom: 38%;
+      left: 38%;
+      animation: climbUp 8s ease-in-out infinite alternate;
+    }
+    .climber svg { width: 100%; height: 100%; }
+
+    @keyframes climbUp {
+      0% { transform: translate(0, 0) rotate(-5deg); }
+      50% { transform: translate(12px, -30px) rotate(0deg); }
+      100% { transform: translate(4px, -55px) rotate(5deg); }
+    }
+
+    .hero-zoom {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      animation: slowZoom 25s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
     .hero-content {
-      max-width: 850px;
-      padding: 2rem;
-      backdrop-filter: brightness(0.9);
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 1000px;
     }
-    .hero h1 {
-      font-size: 3.8rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 1rem;
-      text-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-alt);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
     }
-    .hero p {
-      font-size: 1.3rem;
-      margin-bottom: 2rem;
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-title .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(110%);
+      animation: wordReveal 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+    .hero-title .word:nth-child(1) { animation-delay: 0.5s; }
+    .hero-title .word:nth-child(2) { animation-delay: 0.6s; }
+    .hero-title .word:nth-child(3) { animation-delay: 0.7s; }
+    .hero-title .word:nth-child(4) { animation-delay: 0.8s; }
+    .hero-title .word:nth-child(5) { animation-delay: 0.9s; }
+    .hero-title .word:nth-child(6) { animation-delay: 1.0s; }
+    .hero-title .yellow { color: var(--yellow); }
+
+    @keyframes wordReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-alt);
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--grey);
+      max-width: 640px;
+      margin: 0 auto 40px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
       font-weight: 400;
     }
-    .btn-group {
+    .hero-buttons {
       display: flex;
-      gap: 1.5rem;
+      gap: 18px;
       justify-content: center;
       flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.5s forwards;
     }
-    .btn-primary, .btn-outline {
-      padding: 0.9rem 2rem;
-      border-radius: 50px;
-      font-weight: 600;
-      transition: 0.25s;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .btn-primary {
-      background: #ffffff;
-      color: #1e5f7a;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-    .btn-primary:hover {
-      background: #f0f4f9;
-      transform: translateY(-3px);
-    }
-    .btn-outline {
-      border: 2px solid white;
-      color: white;
-      background: transparent;
-    }
-    .btn-outline:hover {
-      background: white;
-      color: #1e5f7a;
-      transform: translateY(-3px);
-    }
-
-    /* General sections */
-    .section {
-      padding: 100px 5%;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-    .section-title {
-      font-size: 2.5rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 2rem;
-      color: #0b2b3b;
-      letter-spacing: -0.5px;
-    }
-    .section-sub {
-      text-align: center;
-      color: #5a6e7a;
-      margin-bottom: 3rem;
-    }
-
-    /* Trek Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .trek-card {
-      background: white;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.08);
-      transition: all 0.3s ease;
-    }
-    .trek-card:hover {
-      transform: translateY(-12px);
-      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.15);
-    }
-    .trek-img {
-      height: 220px;
-      background-size: cover;
-      background-position: center;
-    }
-    .trek-info {
-      padding: 1.5rem;
-    }
-    .trek-info h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.3rem;
-    }
-    .trek-duration {
-      color: #1e5f7a;
-      font-weight: 500;
-      margin: 0.5rem 0;
-    }
-    .trek-price {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #c9a03d;
-      margin: 0.8rem 0;
-    }
-    .btn-book-card {
-      background: #1e5f7a;
-      border: none;
-      padding: 0.7rem 1rem;
-      border-radius: 40px;
-      color: white;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      transition: 0.2s;
-    }
-    .btn-book-card:hover {
-      background: #0b2b3b;
-    }
-
-    /* Regions grid - large visual */
-    .regions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.8rem;
-    }
-    .region-card {
-      position: relative;
-      height: 380px;
-      border-radius: 28px;
-      overflow: hidden;
-      background-size: cover;
-      background-position: center;
-      cursor: pointer;
-      transition: transform 0.4s ease;
-    }
-    .region-card:hover {
-      transform: scale(1.02);
-    }
-    .region-card .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 2rem;
-      font-size: 2rem;
-      font-weight: 800;
-      color: white;
-      text-shadow: 0 2px 5px black;
-      transition: 0.3s;
-    }
-    .region-card:hover .overlay {
-      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(30,95,122,0.4));
-      font-size: 2.2rem;
-    }
-
-    /* About split layout */
-    .about-split {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3rem;
-      margin-top: 2rem;
-    }
-    .about-text {
-      flex: 1.2;
-    }
-    .cofounders {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-    .profile-card {
-      background: #ffffff;
-      border-radius: 32px;
-      padding: 1.8rem;
-      text-align: center;
-      box-shadow: var(--shadow-lg);
-      transition: all 0.3s;
-    }
-    .profile-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
-    }
-    .profile-img {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 1rem;
-      display: block;
-      box-shadow: 0 12px 22px -8px rgba(0,0,0,0.2);
-      border: 3px solid white;
-      background: #eef2f5;
-    }
-    .profile-card h3 {
-      font-size: 1.6rem;
-      margin: 0.5rem 0 0.2rem;
-      color: #0b2b3b;
-    }
-    .profile-title {
-      color: #1e5f7a;
-      font-weight: 600;
-      margin-bottom: 0.8rem;
-      letter-spacing: 0.3px;
-    }
-    /* Gallery Masonry style */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .gallery-item {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      height: 260px;
-      background-size: cover;
-      background-position: center;
-      transition: 0.3s;
-    }
-    .gallery-item:hover {
-      transform: scale(1.02);
-      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2);
-    }
-    .gallery-item .overlay-gallery {
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,0.2);
-      transition: 0.3s;
-    }
-    .gallery-item:hover .overlay-gallery {
-      background: rgba(0,0,0,0.5);
-    }
-
-    /* Smart booking form */
-    .booking-form {
-      background: white;
-      border-radius: 40px;
-      padding: 2.5rem;
-      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.12);
-      max-width: 900px;
-      margin: 2rem auto;
-    }
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .form-group {
-      flex: 1;
-      min-width: 200px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      border-radius: 30px;
-      border: 1px solid #e0e7ed;
-      font-family: 'Inter', sans-serif;
-      transition: 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #1e5f7a;
-      box-shadow: 0 0 0 3px rgba(30,95,122,0.2);
-    }
-    .btn-submit {
-      background: #1e5f7a;
-      color: white;
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 50px;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      font-size: 1rem;
-    }
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      margin: 2rem 0;
-    }
-    .contact-icon {
-      font-size: 1.6rem;
-      background: #f0f4f8;
-      padding: 0.8rem 1.4rem;
-      border-radius: 60px;
-      text-decoration: none;
-      color: #1e5f7a;
-      font-weight: 500;
-      transition: 0.2s;
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 10px;
+      padding: 16px 36px;
+      border-radius: 100px;
+      font-family: var(--font-alt);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
     }
-    .footer {
-      background: #0b2b3b;
-      color: #d4e2ec;
-      padding: 3rem 5% 2rem;
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(245, 197, 66, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      transform: translateY(-3px);
+    }
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+    .btn-red:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(229, 57, 53, 0.4);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease 2s forwards;
+    }
+    .scroll-indicator span {
+      font-family: var(--font-alt);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--yellow), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ============================================================
+       SECTION GENERAL
+    ============================================================ */
+    .section {
+      padding: 120px 0;
+      position: relative;
+    }
+    .section-dark { background: var(--charcoal); }
+    .section-navy { background: var(--navy); }
+
+    .section-label {
+      font-family: var(--font-alt);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::before {
+      content: '';
+      width: 32px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .section-title .yellow { color: var(--yellow); }
+
+    .section-desc {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: var(--grey);
+      max-width: 640px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s cubic-bezier(0.2, 0.8, 0.3, 1), transform 1s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--grey);
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+    .about-text p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .pillar {
+      padding: 28px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      transition: border-color var(--transition);
+    }
+    .pillar:hover { border-color: var(--yellow); }
+    .pillar h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--yellow);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .pillar p {
+      color: var(--grey);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 100%;
+      min-height: 500px;
+    }
+    .about-img-main {
+      width: 100%;
+      height: 420px;
+      border-radius: 4px;
+      background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-main::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,11,16,0.7) 0%, transparent 50%);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -40px;
+      right: -20px;
+      width: 200px;
+      height: 260px;
+      border-radius: 4px;
+      background: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80') center/cover no-repeat;
+      border: 4px solid var(--charcoal);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    /* ============================================================
+       TEAM SECTION
+    ============================================================ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    .team-card {
       text-align: center;
+      transition: transform var(--transition);
     }
-    .back-to-top {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: #1e5f7a;
-      color: white;
-      width: 48px;
-      height: 48px;
-      border-radius: 60px;
+    .team-card:hover { transform: translateY(-8px); }
+    .team-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      overflow: hidden;
+      position: relative;
+      border: 3px solid transparent;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .team-card:hover .team-photo {
+      border-color: var(--yellow);
+      box-shadow: 0 0 40px rgba(245, 197, 66, 0.2);
+    }
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .team-card:hover .team-photo img { transform: scale(1.08); }
+    .team-photo .placeholder-avatar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--navy), var(--charcoal));
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      transition: 0.3s;
-      z-index: 99;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-size: 3rem;
+      color: var(--grey);
     }
-    .loader-wrapper {
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-family: var(--font-alt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 16px;
+    }
+    .team-bio {
+      font-size: 0.9rem;
+      color: var(--grey);
+      line-height: 1.7;
+      max-width: 300px;
+      margin: 0 auto 16px;
+      font-weight: 300;
+    }
+    .team-social a {
+      color: var(--grey);
+      font-size: 1.1rem;
+      transition: color var(--transition);
+    }
+    .team-social a:hover { color: var(--yellow); }
+
+    /* ============================================================
+       DONATION / HUMANITARIAN SECTION
+    ============================================================ */
+    .donation-section {
+      position: relative;
+      padding: 140px 0;
+      overflow: hidden;
+    }
+    .donation-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=1600&q=80') center/cover no-repeat;
+      filter: brightness(0.25);
+      z-index: 0;
+    }
+    .donation-section .container { position: relative; z-index: 2; }
+    .donation-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .donation-content .section-title {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+    }
+    .donation-content .section-desc {
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+    .donation-cta {
+      margin: 48px 0 32px;
+    }
+    .donation-note {
+      font-size: 0.85rem;
+      color: var(--grey-dark);
+      max-width: 600px;
+      margin: 32px auto 0;
+      line-height: 1.7;
+      font-style: italic;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .donation-statement {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--yellow);
+      margin-top: 40px;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       DONATION OVERLAY PAGE
+    ============================================================ */
+    .donation-overlay {
       position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 2000;
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .donation-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+    .donation-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 100px 28px 80px;
+    }
+    .donation-page .close-btn {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      color: var(--white);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+      z-index: 2001;
+    }
+    .donation-page .close-btn:hover { background: var(--red); }
+    .donation-page h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 16px;
+    }
+    .donation-page .subtitle {
+      color: var(--grey);
+      font-size: 1.05rem;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+    .donation-block {
+      margin-bottom: 48px;
+      padding: 32px;
+      background: var(--charcoal);
+      border-radius: 8px;
+      border-left: 3px solid var(--yellow);
+    }
+    .donation-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: var(--yellow);
+    }
+    .donation-block p, .donation-block li {
+      color: var(--grey);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .donation-block ol {
+      padding-left: 20px;
+    }
+    .donation-block ol li { margin-bottom: 10px; }
+    .bank-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    .bank-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .bank-table td {
+      padding: 14px 0;
+      font-size: 0.95rem;
+    }
+    .bank-table td:first-child {
+      color: var(--grey-dark);
+      font-family: var(--font-alt);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: 200px;
+    }
+    .bank-table td:last-child {
+      color: var(--white);
+      font-weight: 500;
+    }
+    .placeholder-value {
+      color: var(--yellow) !important;
+      font-style: italic;
+      opacity: 0.7;
+    }
+    .transparency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .transparency-item {
+      background: var(--navy);
+      padding: 24px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .transparency-item i {
+      font-size: 1.8rem;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+    .transparency-item p {
+      font-size: 0.85rem;
+      color: var(--grey);
+    }
+
+    /* ============================================================
+       INSTAGRAM SECTION
+    ============================================================ */
+    .insta-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .insta-item {
+      aspect-ratio: 1;
+      background: var(--charcoal);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .insta-item:hover { transform: scale(1.02); filter: brightness(1.15); }
+    .insta-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .insta-item:hover img { transform: scale(1.1); }
+    .insta-item .overlay-icon {
+      position: absolute;
+      inset: 0;
+      background: rgba(8,11,16,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 1.8rem;
+      color: var(--white);
+    }
+    .insta-item:hover .overlay-icon { opacity: 1; }
+
+    /* ============================================================
+       WHATSAPP SECTION
+    ============================================================ */
+    .whatsapp-section {
+      position: relative;
+      padding: 140px 0;
+      overflow: hidden;
+    }
+    .whatsapp-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1508873699372-7aeab60b44ab?w=1600&q=80') center/cover no-repeat;
+      filter: brightness(0.2);
+      z-index: 0;
+      transform: scale(1.05);
+      transition: transform 0.5s ease;
+    }
+    .whatsapp-section:hover .whatsapp-bg { transform: scale(1); }
+    .whatsapp-section .container { position: relative; z-index: 2; }
+    .whatsapp-content {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 44px;
+      background: #25D366;
+      color: var(--white);
+      border-radius: 100px;
+      font-family: var(--font-alt);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      margin-top: 40px;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: glowPulse 2.5s ease-in-out infinite;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(37, 211, 102, 0.5);
+      animation: none;
+    }
+    .whatsapp-btn i { font-size: 1.5rem; }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 60px;
+    }
+    .contact-card {
+      background: var(--charcoal);
+      padding: 40px 32px;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .contact-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--yellow);
+    }
+    .contact-card i {
+      font-size: 2rem;
+      color: var(--yellow);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .contact-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .contact-card p {
+      color: var(--grey);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+    .contact-card .btn-sm {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-family: var(--font-alt);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      transition: all var(--transition);
+    }
+    .contact-card .btn-sm:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--black);
+      padding: 80px 0 40px;
+      position: relative;
+    }
+    .footer-line {
+      position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
-      background: white;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--yellow) 50%, var(--red) 100%);
+      background-size: 200% 100%;
+      animation: lineShift 4s linear infinite;
+    }
+    @keyframes lineShift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+    .footer-brand .logo { margin-bottom: 20px; }
+    .footer-brand p {
+      color: var(--grey);
+      font-size: 0.9rem;
+      max-width: 300px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .footer-col h5 {
+      font-family: var(--font-alt);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 24px;
+    }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul a {
+      color: var(--grey);
+      font-size: 0.9rem;
+      transition: color var(--transition);
+      font-weight: 300;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-social {
+      display: flex;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.6s;
+      color: var(--grey);
+      transition: background var(--transition), color var(--transition);
     }
+    .footer-social a:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--grey-dark);
+      font-weight: 300;
+    }
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a {
+      color: var(--grey-dark);
+      transition: color var(--transition);
+    }
+    .footer-legal a:hover { color: var(--grey); }
+
+    /* ============================================================
+       LOADING ANIMATION
+    ============================================================ */
     .loader {
-      width: 48px;
-      height: 48px;
-      border: 5px solid #e2e8f0;
-      border-top: 5px solid #1e5f7a;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @media (max-width: 860px) {
-      .navbar { flex-direction: column; gap: 1rem; }
-      .nav-links { justify-content: center; gap: 1rem; }
-      .hero h1 { font-size: 2.5rem; }
-      .profile-img { width: 110px; height: 110px; }
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-mountain {
+      width: 60px;
+      height: 40px;
+      position: relative;
+    }
+    .loader-mountain::before,
+    .loader-mountain::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+    .loader-mountain::before {
+      left: 0;
+      border-width: 0 25px 35px 25px;
+      border-color: transparent transparent var(--yellow) transparent;
+      animation: loadBounce 1.2s ease-in-out infinite;
+    }
+    .loader-mountain::after {
+      right: 0;
+      border-width: 0 20px 28px 20px;
+      border-color: transparent transparent var(--red) transparent;
+      animation: loadBounce 1.2s ease-in-out infinite 0.2s;
+    }
+    @keyframes loadBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .loader-text {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--grey);
+      animation: pulseText 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { min-height: 400px; }
+      .about-img-accent { display: none; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        width: 80%;
+        max-width: 360px;
+        height: 100vh;
+        background: rgba(8, 11, 16, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        transition: right 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+        padding: 40px;
+        border-left: 1px solid rgba(255,255,255,0.06);
+      }
+      .nav-links.open { right: 0; }
+      .hamburger { display: flex; }
+      .nav-links a { font-size: 1.1rem; }
+      .nav-donate { text-align: center; }
+      .section { padding: 80px 0; }
+      .insta-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-title { font-size: clamp(2rem, 9vw, 3.5rem); }
+      .donation-block { padding: 24px 20px; }
+      .bank-table td:first-child { width: 140px; font-size: 0.7rem; }
+      .bank-table td:last-child { font-size: 0.85rem; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 18px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 280px; justify-content: center; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .hero-title .word { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-<div class="loader-wrapper" id="loader">
-  <div class="loader"></div>
-</div>
 
-<nav class="navbar" id="navbar">
-  <div class="logo">High on Summit</div>
-  <div class="nav-links">
-    <a href="#home">Home</a>
-    <a href="#treks">Treks</a>
-    <a href="#regions">Regions</a>
-    <a href="#about">About</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#contact">Contact</a>
-    <a href="#booking" class="btn-cta-nav">Book Now</a>
+  <!-- ================= LOADING ANIMATION ================= -->
+  <div class="loader" id="loader">
+    <div class="loader-mountain"></div>
+    <div class="loader-text">Extreme Adventure</div>
   </div>
-</nav>
 
-<section id="home" class="hero">
-  <div class="hero-content">
-    <h1>Reach Your Peak with High on Summit</h1>
-    <p>Premium Trekking Experiences in Nepal</p>
-    <div class="btn-group">
-      <a href="#treks" class="btn-primary">Explore Treks</a>
-      <a href="#booking" class="btn-outline">Book Now</a>
-    </div>
-  </div>
-</section>
-
-<main>
-  <!-- TREK PACKAGES -->
-  <section id="treks" class="section">
-    <h2 class="section-title fade-up">Signature Treks</h2>
-    <div class="cards-grid" id="trek-container"></div>
-  </section>
-
-  <!-- REGIONS VISUAL GRID -->
-  <section id="regions" class="section">
-    <h2 class="section-title fade-up">Trekking Regions</h2>
-    <div class="regions-grid" id="regions-grid"></div>
-  </section>
-
-  <!-- ABOUT split with REAL CO-FOUNDER IMAGES (high-end professional headshots) -->
-  <section id="about" class="section">
-    <h2 class="section-title fade-up">About High on Summit</h2>
-    <div class="about-split">
-      <div class="about-text fade-up">
-        <p style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 1rem;">High on Summit is Nepal's premier luxury trekking company, blending Himalayan expertise with world-class hospitality. Founded by veteran mountaineers, we curate journeys that prioritize safety, authentic cultural immersion, and unparalleled comfort. Every itinerary is designed for discerning travelers seeking transformative mountain experiences without compromise.</p>
-        <p style="font-size: 1rem; color: #2c4b5e;">With a 100% safety record and certified guides, we offer exclusive permits, boutique teahouse upgrades, and private helicopter options. Your adventure, elevated.</p>
+  <!-- ================= NAVIGATION ================= -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon"><i class="fas fa-mountain"></i></div>
+        <div class="logo-text">EXTREME<span>ADVENTURE</span></div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#team">Our Team</a>
+        <a href="#support">Support Us</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#contact">Contact</a>
+        <a href="#support" class="nav-donate" onclick="openDonation(event)">DONATE NOW</a>
       </div>
-      <div class="cofounders">
-        <!-- Radhi Broka - with premium real photo (mountain guide aesthetic) -->
-        <div class="profile-card fade-up">
-          <img class="profile-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEgzPO-8WDrIg8wt2AnffB4YgRusyeayZiuStNzrTT0QxGLyFRhdf1raPPVgOAjnpdawkZJmh3njvC-JDD8Dc6amXmAbBrokLirx-2nzHV_h7YQohCtWWSqDk4VtGWCgFFr5x4V7-2BpICiGD3NxpzvAf11zjJA4UaJWhQTV12QKRlT6iFAQU-bETkHyNA" alt="Radip Rokka - Co-founder High on Summit" onerror="this.src='https://randomuser.me/api/portraits/men/32.jpg'">
-          <h3>Radip Rokka</h3>
-          <div class="profile-title">Co-Founder & Head Guide</div>
-          <p>4+ years guiding Everest & Annapurna. Radip brings Sherpa heritage and premium service ethos, ensuring each trek exceeds luxury expectations.</p>
-        </div>
-        <!-- Gaurav Shapota - professional co-founder image -->
-        <div class="profile-card fade-up">
-          <img class="profile-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEhYarfWsODP7MY44hx6x5XQk8o9dl-juIuOImwBhJB9dbkMCXPqHsIc8R23AWqVFxE9UhyCKxiY-5vQZCR_EXOKLg_oTEEcjk4a-j_hMBjKpn9oiQGV-Ay6ogLtjVpG0XixVmXL3oROI7AETUqn9nO6VsN4fUwDitmJtW8ILeo05yPHke2Uh3f6zhUUNA" alt="Gaurab Sapkota - Co-founder High on Summit" onerror="this.src='https://randomuser.me/api/portraits/men/45.jpg'">
-          <h3>Gaurab Sapkota</h3>
-          <div class="profile-title">Co-Founder & Operations Head</div>
-          <p>Gaurab manages trips smoothly and safely. He handles lodge bookings, routes, and all planning details. He also focuses on eco-friendly travel and supports local communities. His goal is to give clients a safe, comfortable, and high-quality trekking experience..</p>
-        </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero-sky"></div>
+    <div class="hero-zoom">
+      <div class="clouds">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
       </div>
     </div>
+
+    <!-- Mountain parallax layers -->
+    <div class="mountain-layer layer-back" id="layerBack"></div>
+    <div class="mountain-layer layer-mid" id="layerMid"></div>
+    <div class="mountain-layer layer-front" id="layerFront"></div>
+
+    <!-- Climber -->
+    <div class="climber">
+      <svg viewBox="0 0 30 50" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="15" cy="8" r="5" fill="#000"/>
+        <rect x="11" y="13" width="8" height="14" rx="2" fill="#000"/>
+        <line x1="13" y1="27" x2="9" y2="42" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <line x1="17" y1="27" x2="21" y2="42" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="18" x2="4" y2="24" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="18" y1="18" x2="26" y2="14" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Snow canvas -->
+    <canvas class="snow-canvas" id="snowCanvas"></canvas>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <div class="hero-badge">Independent Mountain Media</div>
+      <h1 class="hero-title">
+        <span class="line"><span class="word">BEYOND</span> <span class="word">THE</span></span>
+        <span class="line"><span class="word yellow">SUMMIT.</span></span>
+        <span class="line"><span class="word">BEYOND</span> <span class="word">THE</span> <span class="word">ORDINARY.</span></span>
+      </h1>
+      <p class="hero-subtitle">Discover the people, achievements and stories that define the world of mountaineering.</p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-primary">EXPLORE OUR MISSION</a>
+        <a href="#support" class="btn btn-outline" onclick="openDonation(event)">SUPPORT OUR CAUSE</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
   </section>
 
-  <!-- GALLERY Premium Grid -->
-  <section id="gallery" class="section">
-    <h2 class="section-title fade-up">Moments from the Himalayas</h2>
-    <div class="gallery-grid" id="gallery-grid"></div>
+  <!-- ================= ABOUT ================= -->
+  <section class="section section-dark" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="section-label">Who We Are</div>
+          <h2 class="section-title">ABOUT <span class="yellow">EXTREME ADVENTURE</span></h2>
+          <p><strong>Extreme Adventure</strong> is an independent mountain media and expedition platform dedicated to bringing the world closer to the mountains and the extraordinary people who explore them.</p>
+          <p>From the world's highest summits to the remote Himalayan valleys, we share the stories, achievements, challenges and experiences that shape the world of mountaineering.</p>
+          <p>Our platform highlights expedition updates, summit achievements, climbing history, inspiring mountaineers, mountain communities and the remarkable human spirit behind every adventure.</p>
+          <p>We believe every mountain has a story, every climber has a journey and every achievement deserves to be recognized.</p>
+          <p>Beyond sharing mountain news, Extreme Adventure aims to create a platform where mountaineers, explorers, photographers and adventure enthusiasts can connect, share experiences and inspire people across the world.</p>
+          <p>Our work also extends beyond the mountains. Through our humanitarian initiatives and foundation activities in Nepal, we believe in using our platform to encourage compassion, support communities and make a meaningful difference in people's lives.</p>
+        </div>
+        <div class="about-visual reveal reveal-delay-2">
+          <div class="about-img-main"></div>
+          <div class="about-img-accent"></div>
+        </div>
+      </div>
+
+      <div class="about-pillars reveal reveal-delay-1">
+        <div class="pillar">
+          <h4>Our Mission</h4>
+          <p>To share authentic mountain stories, recognize mountaineering achievements and connect people through the spirit of adventure.</p>
+        </div>
+        <div class="pillar">
+          <h4>Our Vision</h4>
+          <p>To become a trusted international platform for mountain journalism, expedition stories and inspiring human experiences.</p>
+        </div>
+        <div class="pillar">
+          <h4>Our Purpose</h4>
+          <p>To bring the mountain community closer together while using our reach and influence to encourage positive change beyond the mountains.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- SMART BOOKING SYSTEM -->
-  <section id="booking" class="section">
-    <h2 class="section-title fade-up">Plan Your Expedition</h2>
-    <div class="booking-form fade-up">
-      <form id="bookingForm">
-        <div class="form-row">
-          <div class="form-group"><input type="text" id="fullName" placeholder="Full Name" required></div>
-          <div class="form-group">
-            <select id="country" required><option value="">Select Country</option><option>Nepal</option><option>USA</option><option>UK</option><option>Australia</option><option>Germany</option><option>France</option><option>India</option><option>Other</option></select>
+  <!-- ================= TEAM ================= -->
+  <section class="section section-navy" id="team">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">The People</div>
+        <h2 class="section-title">MEET OUR <span class="yellow">TEAM</span></h2>
+        <p class="section-desc">Behind every story is a passion for the mountains and a commitment to sharing them with the world.</p>
+      </div>
+
+      <div class="team-grid">
+        <!-- Founder -->
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-photo">
+            <div class="placeholder-avatar"><i class="fas fa-user"></i></div>
+          </div>
+          <div class="team-name">GAURAB SAPKOTA</div>
+          <div class="team-role">Founder &amp; Editor</div>
+          <p class="team-bio">Founder of Extreme Adventure, passionate about mountaineering, mountain storytelling and connecting the global adventure community. Dedicated to highlighting the people, achievements and stories that make the mountains extraordinary.</p>
+          <div class="team-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <select id="trekSelect" required><option value="">Select Trek</option><option>Everest Base Camp</option><option>Annapurna Base Camp</option><option>Mardi Himal</option><option>Poon Hill</option><option>Langtang Valley</option></select>
-          </div>
-          <div class="form-group"><input type="number" id="days" placeholder="Number of Days" required></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><input type="number" id="groupSize" placeholder="Group Size" required></div>
-          <div class="form-group"><textarea rows="2" id="message" placeholder="Special requests / Message"></textarea></div>
-        </div>
-        <button type="submit" class="btn-submit">Send Inquiry <i class="fab fa-whatsapp"></i> / <i class="far fa-envelope"></i></button>
-        <p style="font-size: 0.8rem; margin-top: 1rem; text-align:center;">We'll respond via WhatsApp or email within 2 hours.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="section" style="padding-top: 0;">
-    <div class="contact-links">
-      <a href="https://wa.me/9779766481043?text=Hello%20High%20on%20Summit%20I'm%20interested%20in%20trekking" target="_blank" class="contact-icon"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-      <a href="https://www.instagram.com/highonsummit/" target="_blank" class="contact-icon"><i class="fab fa-instagram"></i> Instagram</a>
-      <a href="mailto:gaurabpromo@gmail.com" class="contact-icon"><i class="far fa-envelope"></i> Gmail</a>
-      <a href="tel:+977 9766481043" class="contact-icon"><i class="fas fa-phone-alt"></i> +977 9766481043</a>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-    <a href="#home" style="color: #bdd3e0; text-decoration: none;">Home</a>
-    <a href="#treks" style="color: #bdd3e0; text-decoration: none;">Treks</a>
-    <a href="#about" style="color: #bdd3e0; text-decoration: none;">About</a>
-    <a href="#gallery" style="color: #bdd3e0; text-decoration: none;">Gallery</a>
-  </div>
-  <div><i class="fab fa-facebook-f"></i> <i class="fab fa-twitter"></i> <i class="fab fa-youtube"></i></div>
-  <p style="margin-top: 1.5rem;">© 2025 High on Summit — Luxury Himalayan Adventures. All rights reserved.</p>
-</footer>
-<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
-
-<script>
-  // Trek Data
-  const treks = [
-    { name: "Everest Base Camp Trek", duration: "14 Days", desc: "Classic Everest route, luxury lodges", price: "$899", img: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUSEhIWFhUWGB4bGRgXGB0dHxkfHxgaGxofHR8eHSggGx4lGxgZITEhJSkrLi4vGh8zODMtNygtMCsBCgoKDg0OFxAQGislHx0rLS0rLS8rLSstLSstLS4tLS0tKy0tKystLSsrLysuLSsrKzctLy0uLS0tLS0tKy0tLf/AABEIALEBHAMBIgACEQEDEQH/xAAcAAACAgMBAQAAAAAAAAAAAAAEBQMGAAECBwj/xABBEAABAgQEAwYEAgoABgMBAAABAhEAAyExBAUSQSJRYQYTMnGBkaGxwfBC0QcUIzNSYnKC4fEVc5KissIWJEM0/8QAGgEBAQEBAQEBAAAAAAAAAAAAAQACAwQFBv/EAC0RAAICAQQBAgQFBQAAAAAAAAABAhEDBBIhMVEiMhNBYfAFFEKBkXGxwdHh/9oADAMBAAIRAxEAPwCqFMclMXPtZ2cSkHEYYlUt+NOkcG5IIoUv0DU2tUCI/V4sscsd0T8tlxzxS2yIiI00SkRy0dDKZG0a0xI0ZpiGyIpjRTEpEaaIbImjWmJWjTRDZEUxzpibTGiIqNWRaY0RErRhEFDuIdMZpiXTGtMVDZG0ZpiTTGaYKKyPTG9Md6Y3photxE0baJNMZpioNxG0baOwmNtFRbiNo2BHbRjRUW45aM0x20bAioLOQIxo7AjbRGbOQI2BHTQbluVzp5KZMsrIDlmAHmSW2PtE2krZK26QE0dNFrwvYPEqqpUpHmok9PCCPi/SLh2e7LYfDcSyJsw/iUBpHPSDZ+Zjy5dbiguHbPRj0eWb5VL6nkpTGmj0jtN2ORNWZmFMtFHKGKQT5PwmvIDyatAxeFVLUUTElChcH7t1jrg1EMq9Pfg5ZsE8T9XXk9TdSCdKqG5TYvFF7S5OZajNQxlqUbfgPIjYcj5javoM+SUEp9aeVPvoYVzUhLVGr+b8TMSKdCadesfA0+olhla6+Z93U6eOeNP9mebNGiIumO7KialUyVpSSXZ+EuKsDUV9K+QipYrDKlrKFhlJuPMOPgRH38Gpx5l6e/B8DPpsmF+rryDtGmjuCsJl02aCZctawLlKSQPMx2bS5ZwVvhAWmNaYlUlixuLxoiErItMa0xK0aaEbIimNaYlaNaYBsi0xmmJWjGiGyHTGaYlIgvLsrnTy0qWpfMgUHmo8I9TA2krZpW3SF+mM0xeMH2JQhjip1w+iTU/9Sg3w8iYcYfKsEGEqTLBIcKnFUwkc9BYCgO3OPFk1+KLpcnshossu+Dy/TG9MXzOOxyVEKlkSlKfSliUK6g17sF+ah/TYU3EYVUtRQtJSoXB+7dd474dRDKvS/wBjhmwzxP1IF0xmmCuzmbS/1hctSJcwBNUrQS4B4tKwrhLE100YF7iOsfISmYpKFakg8JBBoah2o4BYtu8ZxamGScoR/Say6eeKEZy/V/IHpjNMSaYwJj0nm3EbRtoKwmCmTVaZaFLVySkk/CLBI7C4kgFSpMv+Vay48wlKqxynlxw9zo6Qxzn7VZVWjGj0eV+i9Rlk/rKStqAIOl/6n35tCnL+wk9STMnfs0JI5Fw41VSTpZ23qD5xy/OYGm93R1/K5rS29lTw2HXMVploUtX8KQVH2FYtGVdg58waphEoUoQ6vUOAnyJfpF6wOC7qWBICAEFzpDOKirit6vWkFonL08elIVVwKjozbHrtHgy/iE3xBUe3HoIrmbsqEzsNK7lQBUJqbKKwQ/UANp8qj5ushyoYdAloLEAFbtxmoJfmKNtQQ37oqDuAedrMPj9Y5w2DZbmgIYnk1qt8I8c9Rkmqk+D1wwQg7ijQn6eJi1X39m3jcucE1fUlVKEFuT8qH49YkxUkMdCxq5c/Q+sKP1tT92xs5IIGljSjVrtHI6hwUlRrpB2BFQQ5d7CljygKZLKm/azCwYHu0qDdC1Y6wM2YFKSUUainezUcVSL7D5Q2w+LSEgaV05B9/MQ3RVYHk0lMwqQWSr8J6CnqKivP0jMzy6WhBKuKtAmmz0vQt8IlywoQtM1KgZZBQok+A6nBc2D84MzTCpVrHV92dg4oRX38o5nQr8sE6UkCgYXsDz6kGtYWZ7lkuZVaDqTwhSSxA1WJYhXiFL0NYeIwK1BRSktZ3tTZuT7dI6m5U6HWtg7Ghqw6sdo1GcoO4umYnCM1UlaEeS5INIEpMtSklJ1KFUjc6QfOhcdXh0gd3NSVTnDlzpUQAQRQuyQH2e+0B4DECTNK0HhLsS5/COXVyw5FrxYf/kaUywojUSSHQ7dAokBi2zO0Upyl2MYKPRXu0PZJKlKIQDqJI00WLO3MBxzvalKBnOUKkKDkKQqqVDdrgjZQcOOoNQRHsmT54ie6FsFAkjkWL87hn8vWMznJJExDTAFILCpqDUJKS7JIdvnHq02tnidS5X30eTVaKOVXHiX32eFERrTFh7V9ml4OYx1Klq8KyP8AtLU1D4j1ARNH6DHkjOKlF8M/PzhKEnGS5RFpjNMGYLL5s4tKllXlYeZNB6mLJlvYZaiDNmJSHshzTfibSG6ao55NRjx+5nTFgyZPainolkkAAkmwAcnyG8WHJux82aR3ikygdlVWfJI+pEeiyMrwuElvLHdE3mKZSj61JfkPQQJKzuSklKE36hy9PCkH2OxA6R83L+IyfGNV9T6eL8OS5yOwbL+x2EkgrKTPVsmYUgPyAIAPq8OMKtatPCJaAW0IGovtXwj0e8R4LLir9oQx2JBBY1Zn2L/ZhphyNRYsBdhyHWlo+dPJObuTs+jDHCCqKo5kYXDrBOgEKrq34Q7vcNWNf/HZSDrlOktSrjb125wQpCnBTQMx6MW+nKIVLVLUbKcksk8i9Rtvz5RxOhicKoOFL4Tdi2m7kH2322hN2lyfv5akJKJhYaHA1IANVJLgnbcCtXeCs2w2od53yhK6lnJ2JUWHkx5RVu0mYqlYGdOw6uNI0A+EglSUvUtqSJmoE3I3eNxbTtGZJNUzw7CyJiMQoIAKpZX4j4tLhQuHJANBeLbPkTkqlkyFS0lJ16iDxABiA5ZxyLHi3BhRk2GloUBOAmLqUoccSrDUTcObmnmWj0nCZYqbJlTsQQ4P7sBkipASQb+9QesdsGRxyRbbpcnLOt+OSSVtVYP2e7GnESu9XPTKFWCkEkgb3FDFnyvsPhEF1rVObmdKf+kVPuQYJkLLF1KJagCXD8gqlSHNtojmY9RmMlSdL2cAub0Bc3tHXJq8s2+aRxx6PFBK1bHf6jKQnu0BMockgp8jShPmPeIcBhkatKphUDsZZAfq5NY1l0+YsqSpExh4VbPsQ7U82jMXOmuC5S3iNfiAD82jy2z1UhxLmISCEkqoQUszfAHfreB/1+UoMSp6VKrfNutKwvTilrlKMpaFLdjpLuW/i5sY4wuInWWFhh+INfk/kbcjBtGxyhLspIdvxABmr4WNW+togXKWQ7V6HejdIWg6SokaE7qpv0BYB6OGNYZymIQe9IJ2IIB5cxA1RIRTMymS5igQUgqoQCAac2r19Y3MziYaFT+x+kWbESnSUqQlQNwzg/A19IVScmlvWUoFzQKLW/mLxtSQbWL8HOUonr7e3qfhDDF5etQ1AMbks5avvf50iDE4RSApSAdKSeEipG1jC3CYtQJ0qUFPsC/kd4u+g67OpnfJmUcglzRt7PyoX+rw5OJmJoJYUObpHvWF68WhclKUqaYVaSeSRV2sSRQN/vlGaFDoCELCS2okl977xdmhNl8tKUgKWApmLjhO7KcO42PT3tEqaJslRKihkgTHJdgnxOQCxH1rC3L8KqYpDAKUlJZExDBaHBIBoygdLKGxB2LtsHhG/dS9Lvr1EqB5pNwQ5rUm/nGGzYp7J5nXuyoBS1FSBpIdNRW7EhyA9vKJs/U6eMqe/CUkAVfUGIr5Cp3gfH4BMlRmySlBQQdD6mIFBcHSWIetAYlzLMFLWhaHQKK1EcQUzlLEcSbdKlyGiAFyzFJWFSVolpJSAgUdCiDRyX5VLVpTbeX40pmKQQFa6FJAGrSahiQCakgfOCMfhUzP/sy9CCpOl9TXUkOo1CbWI5XgSbPE+bKbh0AOscQKqGpTSjU8jyiIsCMPh5qdQQEEhnGkEEBmBYtycRFPwiUykywubpCn8SPZiACD9TzhvMwhPEhRSXqFEkM9Sxe45Ne8Lu+UqcuWDpCUONJZ/wC0OT8IyTNpwi5iVOSUsw1gKDNuHGqjXeKyP0dCYsTEzQmUXdIBBcFiA/hsecWqfm4CdKAHs4S4dq0cEV584OydZ7sAhiBVi73c+ZLx1x5p4/Y6OeTBjypb1YDJyPQkJQhIAoBYDnYf79TBacCzDUPQfntE68aASGJbkOV7nrES8bKUC7gjoX/1SObk2dEkujpWClmqgFNzAP3eBJkmWjiQkJ2KgkPTY0eC5CkKTwkhI6n7HlGv1e6mJagB36/OKyojKipLihaoLUOzt9tESpb0oHswt094Pd7Cn+YWz5a9YZRSKeFIJB8yC8Vidypyiq7JLBJIar8jVyqjN6iNzcWlDpWbqawqw/Jj/uI82JBGlQ1CtXYqDMAHo/LrEmG/aIEwpYqc6SzJIcMTtX5DlAAF2zxMlGEM2bKRO0lJSFHT4jpKkqZ0nSVVEeNKwmZkq/U8LipmGmUUjEJCwVJKnIYJUlnYE1IuSGA9lx+HTMIQviKCFhL0dKgoNapaxoRzjWOz5SXSLuBZyHejD0raNJFZ8vJkzETiiYlaVvxhQ0qBvVw45x7PkM7ThZaFvRJPUh6G+40jk9No8kzPEmdjJ85aiy56nXVuJS2r1SC3MJMeyqw2qjaUgbcRIFujfbRtIzJnKZyqHiVUlKFWbkyVOXdq7tS0CHWFuJbD+CzG9np5G/rGYnHSkrIQtepOzszB2cVvz6eURLzicvQZaQkhVVEitS3Xketb2hM2Pcsk40PwTSlTEBKikJYfEvWl2vBsvJZ00hK5tQdwVUcPxEAUbkfOAsoxc9SwrQENVZYlyWsAak3DBrND/F5rLkoOqfpKzfSSQAKhgHsQOnzyzSCJeSJlJP6uSXDOohiXuWAf0jmbOVqKZipZAoyEl/UlUL+y+d99q4ipIBDh2IsCn7pDbBYNC5QNRqqGNvLl5RnrsgfvgxSACLF1VNa7N8XgHG5mZR7sMkKZyNxyL7X+MTnLJXh1aqfiUQfUVPWMVlskl+8fQH8INuXC5PUmHgOQjCZmFAK1gDmHr6inwguXOUGUmbqG4U4pzdTA1iI47SNAAUBzA9KfV4AxczxTJh4QHa7eTU5e4goboYZnmklKf2i2BaosPcfKF07NcHNdKptCQ9fMBy3DvSkUbtHjCWUkDS+ogK6VDG99q2iHAZqJaSpEtJXxMVqVZwNVHCefVto3tDdZeU5BIIC5cxyRVS0iYSKeSaMDaKxmUlQmrAmFTG6XQDv4QwBrtCuZ2jnITqlzF6QkOUqIFQXZJfSxDufjaNY5SMSszVYychVlAaSCRRw6xRm9o1Hh8g/oehzsMULBfTxcNqm4ZyK9eVLQynhU7RMlkhaH1IBPECGNXZ+RPJqXjnB4uWR3ayFN4VFq8n6x3hsCkHVLJ0qFQVEg++7edhyjidSumUiXM1Kmaik11BXhIIengIcPYOBQs0cYNC1TalPdKBCVBxpWOJJIJNWNttQvQwdmfZxRVqkzGD8SVAKa7M9CXNNUNcqwKZctMtadRKgo0sphUDawr7RWRXlfvO7maCks+k6zahBSkMxrUE12cxEiWNZSJh1KLIKEBLhnOpILEdf5Ys2a5WFVlr0K/hLMrenWF8/IVKTwgEkdD1BLhLVe0VkOpeJMuVLBqoht2/1aFWHwOJUqZNSEIWqnGCNm1BtTFuR3IgmZIxiQSgpVslOoBhXo1m9oDn/r9yEUa6wEv10+kBBuTSlDUiYJbC4Shh0qb0+kH4jGhJAYkM7ptXbzpCNWW4hblc7SaAmWSeo5Ptygz/g0rSe8mKUo7pISfQJ3ru94SIEqmzVKmSwsJZtJ08iQQkPvTxB4EkY5aQkLufGVBO5O2vUk9GPndmSZciUxUuYW3mKI35kCCRmOGIfUkuepL+lfUQWFC3D56FqZGHml6MogWd9ywptB+Jx6yhwoajsgJWz+RNeto5x8+UpuNSeRRT3dMDzs3ly0gpXY1VMIZvN/k1ohDsJIUTpWgAJF+b1oWBDHoNuUSrmTApu6e24brvt6RVpnbuSGPepUCW4ULUCfMD6wJje14JfROU/8MhQetPE3yhphuRYsdg5qlg0KmBDEMCDR97VttSDTgwlH7SYol6l3c+XTnszxTZWf4kj9ng5hLv8AtSEAfI/GOMXisfNBTMTIlJLuwJVXyLH1Ih2hYyzPMUI1cQVrL8DklquOu2noOcTyskTMCZiVrDcwPsf4hPhMu0kTFqK1jwuAACLMB+fKGyZs5Qu4Ozs438+VecN10VN9niuCw0o5TilOAoYgKQNuEoSCD5LUkBq1j0LL5Ez9VkEoUCqVLKlKBqe7STWlSbt1hrPySUcOcP8AqiRJJrLQoJF9T8JFQajqIdYfELRLTLSl9KQkEnkNIfZ/KFSJxKN/wwocqQSqYS7A1L7Ei3x8qwSnFJwIImL/AGalEMhICmqwqPLmesGZxlmKmLC0LAX/ABlTMPICoFS0BT+ysybOC1Ar0j8awa0sEm12DDdgIbszRIrMJJmFIlTDqNdJGqtGJZhYHmWA5mHuAwslXAcOAlNAFLdW9SkDmdwPdhC7L8qJdMrh0uFqKDWwIoRqNxQ0rSrw6UtErUlBS6UgqSzKduG9P9nmYGQfl+FkyEnQgJcMak/Mn4wLj8eUBIQlRBB4UpfSPQMB9h4HVilkPLDabhgS71YG4YG16cojm5Wqa05E0AGgSQlxaz1DtaCxI8ZmUtMtJJUCbDlYlxt6wom5kVS9SJRqpuIjmwtWvlSI8Zm+JkTNAUQDViHHVgoECuw8ukRS5ylgLn6UguQJaEpKrsKAB2YObRpGWWHA5iTpLkg8zbp8oYYqeiYgylOx/ENjcHd/KK3ks5CiUzFFFeDSpiq1TUg0PIbQ9nTVCXqSjvQCzAVDciQ5bkHidEUvF4EBakqDhJLulI7ylG5AgBvPdoWYbAJUUL1qJTc2C3YOz2cUHrvDueicZqlqQtSVE/hDpD8g5YOPe8RrZxbiqzbWf5B42COZuXIWFBQLFiwLWOoWq4VWFOYYfjcMHAfhetqkG9IsEstcN8I0cOk/hHqH+sW1jaLbl2e4Wc4WO7JFNYSkHyUKPa7Q3k4NCRqSL8iW/K24EVifkuEmH9mZqFUcCWVD1AA5+Q9DA87BKkAjDzcTqFkiWsA0N3bi2fS304UdLLyUHmzdCfu8SEK60s3+D8IpeHzjFhLkBTPxLkqCi39DNycgfCCsL2ySRVBlnfVZ+lHtWrRUNlnWsK8VGL0b62ieQsABOokjmG+VIVozKUZYUFAClSQz770PQwPLz2QzCYlSnsDVuYFKWr1goixd6IjmocjSphuwd/yrvCvC5hLKdSFpBJYpK0mrt5vtBc7FpSNS1JSAKuW+fpFRHWPzFMpKXD6jpAFNvlCLE49ZLoAQOSWfyfSW9IHzjFpnLlmWoKloq4LhRIFiLgU+MCgu9faIgkdySVzJK1q3Us6nam6msOQgj9blI8ElIJ/lA+AFYC7irq/P5mnpHLkKGkOC+roGNQdq09YiIlocklLElzQB/QfVo6kgG9fl84J7gRGEp5b8wPrERIZoDCtbCp+lI0EvaNiYbn2gM4lQJr7Aq8m2Dhqf5hILKVco2iVzP+PygNc0kOd/k5joTwA5UkDcn7s/zgJIMKEip258o6XN5XuwhevMEAlKtmoxPlRt3b68uV48ABVTqYAbkly23J2IHVtjcvJv4cuOOxgJ24pf8oimzCXHQNTdvjQD2hXicepKUEJ4iapHJiqhavhPOpjqfi5gUpKAFBksXdgp+IjcU2/1l5Io6R085c8fyMJhVpNR72iOUWUC4Z+dtulIUTcSVBGrUolBNCU15uGA5v0ER47EqQCkAk6QVEC9OdnNWhjOwngcaXzZZsPnUoOFMSF6CBUhzwuHo/C32wGY4QKmFctWkCulNH2D6gz13U9QzxTJeUqmALUsy1zFJK3BASHJJ51Ghgf9P83zxMst3c1iqi2SEHkUqcu46c6bRQlfXVIzPFsXq9ybVfRdP9+RvMzdIAQtX7QAEOA78n2Japq/KE5xoVMK9cwFRdQKwEnkKMw+kRrnScWtLTRLUn8SwyaKPVgai+/OkM8P2YSS3eay9VIUkixcbszuzbu8dEcTtMkTEkzOJIBVKUkklJ02YOSCAagUejQoly3W5UAQ4Aaz7fOsX3K8u7kMDTqPlBk7ASl/vJaCXZ1AOeTG8KlRNHmGZLSG0llpYgUD8gSC7lvnFkyTFL06UCX3hHEzg0a5Lc/lDXMMrlSw/dpIHIEEnaoWmz2q7wPhMFNSkFLYdJZxpQ4qGbcPzKix2itMkqI52RIU65veaqE1BAPn6kXjYyzCFQBCVaaAlXEeQJPiNN+VIYSZY1BXfa9P4db1PNgPY0gbFZLq1GUopP4kD8X9LkAf5iIHm5HImElKVJQDUNV+YJJDA/I+cDKyaULd6sc0rlf+xBeFWOxisOSnWtCnchTIPwdxXcxNJxc2aNfcd5/NMRLKj7oBh3PyVI3M7O4GcoS5ZxEuZfUQtSQSPxEDhbmWtDqR2MKZYQJqFUAKilbluveEV8ty0dSchQvRNlysKNNhLZST1CtAY7WLc41i+zRXqUhIRM5qBKXd30uAXs4I2eMWKE0/LcRqOHM/UixSmarhHsAdqHmziA8m7NT5kwpUCE767WuAS6hazs6eUMMRlM5U4juJYAqpUuZMQSS19WsFm2u9w5Z1l+ULlTCpMyaEVYLmO5Ju3K7OX6RELJnYyYlLyloWlwSlSSnUQRR76d4eyMh7pLSQJYUni0syTR2Zi1w4qNmhzKQWqon79oHn5giWSF+LYJuQPPk/xgsRPiMr1JaYdSUmgUQhDAECialuSjWr7CKsjIz3ita0rQ9NIKX3Yg2Hk596ucdmSp8xQKQEIPDWxZyX3NQNgz3ciBE4lP4bc61v67GnSEgjD4cJASGYfbxDIwxQqapRdK1AgchpY+VX+HKOtZDNa1wB6UPKOJ8xgxIrY+och6GhG0RG5C2dlEDZNOVeprX1iUE7E8nL/X/MQib+IltzypetBt84An5mkVQC6kqKOEstg96N9mMyko9s6QxTn7UMkLBqFag5DiocGtqXf2jJmKCQ5IA/mIHXf5dYr0nMpiwNKyokCiZZKQW3US1Caty95JAUghJ0rUpVTUq24iXLtXYchHL4yfSPQ9I4+58+BmvM0OdGpex0g0oD4lMIFzjHmXpU40vpUovwjYs4FK+3pHAlKK5j0cIIL3IcEUOzJqYGzCbL06VTUpLpNeIulT1ALm3xhe5wfkzH4UckfHF/Ptf4OTm6jLIJIUVABgUq0mpOk1qymNbecblzCUjvFVRYTGqHBCmKhXiAfpAGJzrDyuPUqYvYszUIarMOI7G8LZ3a0KLiQnzKnL2/hEc/hyfLZ2epxR4ivv8A0WGViFFWtSlpCkiqUFTkKVXwln4T/dDKa6gkvVLkPbwlJceStrEWitYftKFgFSNHX/LVhhhszQujlP8AsXoOUdIwq02ccubc04qqGK5JmKTrCCkElnJckBnLBr8omwsjQzqcDhDtQAq0+ZrfpAmJRqTLGsCrklak6k6Sw4VB67kx0qQCApQlkITwpYkqOotcuBuHdnJNow2lJ8cnWKc4JOVLxQXhESxwkjhABeoAao5b7VrA+ZS0njBI1MosWLaDrSzOkskEFrk+gsnHhaNFAXY8XECTxcBuGJcuIJxE8zAtIW9vCGIdNmJLB2PrtGlk8IxLA75fINI4yFKHd6UpQgzApQWQWOoCjlJTxNT0UIZyhN0zNSZK3AeUhQId6gajYfzJBpZ4X5/l01ciSiS4CJpUdSi2kKo5dyK230+8+GwkwCaygtYCaKdmci96avt470mlLyeWUnFuHdFoyXIMJ3YUcOlSiGVqOtmPJROn0aJJXZaQlRUlU4KLB+8ILAuA4qz7WiqZbKm96l5vRRfhG1g2+7WrHoEoqQgCYklqakuX6kF1JG9Xatd4jNGHCOGClp6gpf4pP5xPIwzfiWr+pvegEblFKg6FOOYLxgQABU+3+OsBC3HonqJ7tTCwp7l+nKADlc8l1OfX8zD+dh3FVKHk8L5mEb/91+RI+tYUwZTM/wCyuOGKTisIri0jUCsJqlmD6uJwAC4ZhvDnCY/HsBOwxQpI8aDLUFB7KDkgsH4Sb2MMU4NafHiKbXD/ABg6UAC2o+RP2YQooeY9tZcxRlTCFMSBqksx3YrAKWIN0m9Swcs5OYInJStIkTQzalTVS9zQBCSCmtC+8WmZgwqhQG31F380ux9faBU5RJRwpwqSPIfUwCSYDKJcgky0qCiK8Si/mH0/CCMUiYUnT4tnNIJlJ1pd+E8oICEivzgsRDInzkkpMlSiCwKbE9Spg1q/lG8MuaSTMUlFbAhR/wC12944zrtEEqMqTpUpqqJcC70FzbffzhBhwuYrjxAll6AOl/JmHo7xoC34/Me5lpJcqVYHoKk/Cgilz8USshSyvvCpThLECnDTzvTl0iLNsYNaUyZqp2kHWSomrhgHLD0PvAeGm6la3YW0q26mgAfl19AUKGMzEJ0slTaeWnkRV7Dr0gCdiQiXL4VKMwhIdTVIueha4uzwPLnWS7uSCWowrWtiW5+KO86ld7L0hgpwQ7efxtGMm7a9vZ2wbPiR+J18ydeKmlBCFygsJBSASo3cuXB9SLmAcVj1TQBKUU6kLJD8Q0gMOnE782iTCSlhmTLCXchCTW34iW5OW3MEowiEqK0pIUpiX87ts/TcRycJyX9T0LLjxy6Trr/v90KsGtKtGpMuoAIKitdQxIFWvE+X4SalIUFgqCSGWmwsACDQG+8M0SUoHCkAblPOld3+EC5rmMqRL7ycpgCzmijR2Cdz984IYKqxy6zc3sVJ+eSOTlwQHK1qSmrFRADbMGcAPd/pC/E9o5UpxKTqLkuAwc+VTy2inZ726M3hlyyJfJSm1f1BLv5O0VufnM5W4T/SkfVzHeOOMekeXJlyZHbZc8x7QzlOH0j+EcL+l4VqWtnB++m0IcLn2JlpUhE4gKvQE25kEj0ML500rUVrUVKJcqUdRJ5km/rG6OWxljzRSuGp/u+/hEUmeN3Dctvt4QmdRvwu7QwXms+YAlU0qCAydZBIAsBqc0FABBRbCySMWAlg4cUpDHL5xPUgesUYZmsX0nzH5GDMPnxBqn/pP384y0KTPTMLOKdJBJ3D89vWHWBxSVl1AJLX233vV/J487y/tdKYBbg0ukkf9rxasszGXNfTMQp9kkFhs8FG9w8wWCZTuNXPpZnblDDCyEBXgGurl7hgLWFKQDl01gQD6kO328M5D04ifv8AOEy2yTE4gJQAXT5bQnkTW/WFlTg6BU7lzt/T8IbL8JCgCDVy1PqYWf8ACpqJU2bNbuypC9DaVAOQXu4Zb7WMaMk2QIK1q4XBarfF/u8WnNc/CQpEsErYjUCGSSKEnpdrxHh8NplgBIlh6gFyftj1rHa5CGA0BhYDaGgs12awakkzBN1hXiFb+RJ9+kPyporaEBJdCygwdLzFYDqZWzgbwNFYVO1qcAgUHx9IgVNSklJSwuDX3HTyjoZmLqQRHI0TCVIWQpm5ED67e0VCZLnSphAopXMg/lSCygbhMVudLVIUlKm4rEdPltBErHrSf3j8t/d4aM2WEnnGP0gHC5gCwWWPPYmGGiMM0Ip/aWUAAh2NjRm2o7xVMx7Q439YZD90oeId2dBBqFamcEWUCavRqjUzs3jqET5S5Y8elCkkFy4SAS5AANSLnzHGHyeWVFKlzCXYuQxYn6/WNELMUMQqZMmy1STNUzFerg/DZJIU6Wo4qKuIoeZYsonEYybNnLlrcS1Bkg0OoVYgiopYiPUZ+D7lYBU+rwsCHYMQRYH8xFcz7sgcfiEmWoSwhBTMUoE0BdISBe6rkRuMqMSjaFfZrtIhalJCu7JIZJIGq5pWpEWfVqchRdhWz2e32zQuxP6J0BIVJxC+9SxGsAJLf0jUnz4oBw4xcrEnBy8KtaglwCvS4uSFklJQ5ZyWBpyETdlHjgfSpYJLknTRjWtPVmP57Qf3L2J9d9jWvt1hXNynOKpRhZCK+JUwK9X1Cg/p2ttDuX2GzBaj3uYplpYMJMkXatVVFevtGDVnEvCWJ5wpzDtRgpThc9BUPwo4jeo4aCvMiJ8w/RTiFqSP+ITVJUP2q1lRcvQJl6mAYbq3tzhw/wChySkj/wC6osXbumt5TH3h4K2UvNf0gzV6k4ZCZQ5qGpZHO+geTK84qwk4rFzHCZ0+YaOlKlkchQMkewj1vKv0SEYh8QqWqUg8KUanXuNRYaA9wCX51i85cqVKHdS0JQhLshA0geiWEPAcnhXZ79G+MxTlaTIQPxLDlRdmQHAPmSB5wnn9lMSFTAmVMUlCiAvSAFNYjiILhqJJuBePfM07VCXqRKSJik1KqlKDVypRPwDeYilZ3ma1jvZiypgWCRR2dxw7szvAatnnuE7FYlekEy0lRHCSpSq9EpI+O4hphOwQOnXiKNxBKfYAkn3aLMjHrcJKVJCg9+E7s3iJtezRNgZa1rYJLClRwnZxzr13jNjuYlwvY7Dor3K5v/MXTzZGk2L32hujs1hVy9KsLLFf/wA0kEddRVq6s5EOZ+WiXpJS77u4djXoKXguXKLuBanMB7fMe8RFHzX9HkjQe4mzEr/CJpSUnodKXHJ3O0UfMcknYb99KKQ7arpPJlCnpePcwpJLGldm60b6XjczCpUkpUkKSp3BAIUOoazc4hR4EiSHJdk7UqfIQbl+TTpmpUoBWlLsSx3DJFyp6U3bnF47W9ixqlqwch9ZIWlOxppYWCSNXQN1hll/6N8ShzoKSpBAPfJJSSCHd3DEuyRsLwhZQsBneMlAqSuYUpqdSdaQOpL6R6iL/wBku2RxA0rCSoN4XTRjVi+7C9zyi15F2BRKBSmbMGpiVXBI6lRqRSwcAOIYL/RpgVqEyZLUZgY6krKC4sQUaS4pXoIuDJmXFKlApKCi1yJiFX8NR61FXiTO8rUuWSlKU11LWSdRY1f8JAclrO1maCJvYzBoAIlrKUvw6yzb/neJ8PlkvuSiSvSGLAlR0m9RqckGp5wNJqjUJOLUl2giRjpVl0Kg4CquG2G9zYRxrJZKkaADRSVMCOqWfa1IV4DD4jDIKQBiECpJWrvAbkAFB1B3ZLuKQUcMmakLmd6hQrRZTp34kp4Vf3AkQ/PgESzZyFAlJSsjYH6xBgZ57zQrRpDGnE7/ABBbmBCjEZrOUQmRIWlCTcpIewJW7FLEi7kivk7lhaxrVONmUNICCfiR/kQgTYgOSEgi/wCVN/hAMoKJ1q4Smxso/fJonlhIaZ3pUEDhc1fkDQXbrHOHzNSjVlGwLB/WkRDlMxKpQ1stgHIFjz94X4/KQU6gpKVXSS9fMeXKOE5sXrp6j7MMpeKSsMtg7XqCT6QdFwyrIxKkzNJLHmN/IxaMFjSpNdi1zWIswwSXSWl0LDWLeW0SiUCzBJHQP8iIW7ANSgN90hPmuDRLSqaLqIq9B1sdobhG/rHBQDRnfmBGDZTV5T3kwThMPClQ0BgDqL1JciqQeEe9ILweXFCAEStG7Bvjd/eG+Myk3lLCH208Ps4aOMJInJBK1JLCyUlz5V+EIAn6su6qdKeXJ2rGlaqGlPv6QFPmzVEEyliv8BvX/MNMNhJqvw6R/NT4XjRkZZXOdNdoOBhbLWQoBVAm55wfLmg2jLFHSyAHNoT6SapFi4c/CDsxJKQEgl7tEWBl7qDDYHfq0SJkap6kIJUWVpJZnNOQTVXpzjzqbJnTkLxSxMUFM6iSlIchuEmoqAGt5x6LmuVonFJKASHGqgIDhwD4g7CoItEOa4IGQuQxCFI0UUAQGYM/RqwojzWWUpQ1CHNNyGH+Y5wmFA1FKhpcaUgMGYOORDvbpCI45UvEzcOD3iJdl6C7Go38QYhxQn2DnD5gKCzECobkzP6QtFZPg5SS6tACt2ajenQxP3jVo5DcuR+vvG5K2sL1b1P5x3NkFaUhJCSLuC/wpcGsZFECc2LgTC6VAhhUMxo16ikbymYQhMuqwknS9VDly2N/zch4eWQpOsB3qz/WD0SAlfAwerAihblyiEMVKd2NR18L7fOOMPNU9UngNNmqbF6iOJ6114WIH4bvTpTY7x0rMQDpLgtUtz3s/P8A3AQWC6klPhLUqOlD1p7xc1zUkMpLAAEKBH13vFMyrEhS6MQFMRShcDYmxeH+PxktCSVTQirOoOOo2c3takJMPk4pEnVVWkB1KIoGHlZvlE2GzuRNGqVNStNiQX9+UIJ0jEKkJ/VsQkrU37RQoEl+JIAIeo6U2eguVZTPlTJip6pU1ThpmkoJIAYtxCpKqpI2oIaMlvVNoACehFW+EQzQVB0rbqQ4+/WAxglJQ0tYlkl1EBz8aepEEhZcOajyFG6GAQTBZQqW2qcqYX5qHuCsg2G0MEoBFD5OP8CkTBANVJHrWIwgVKW02YfUbREcYjLu8Sy7UNFEfKIO7ShJQmWoCxIFdq2r5wWFajpc05Ej5iJmYAV86flFZAM3CoUHKXNW1AF/e0QTcslioSlCvf0qIYTACaKDbpIH2IjKlM1Cny+rkfCEqBJeXSlDUEJ19FqI/wBekF/qaS2zFyNqCws1Y6wspLkhg5qwavPz6wSocxAFA/cM7b7M4+EcJlk2JHxicYcdR5E/nWMlpHM+pMQhJrHBOkxIKCBlJcuTTlAJ2uZqDJcdYGUogs7t8Y6nmZZDAbk3HlEsmTXUeX38YQNJQQOvSOJqFMwcQYBGiBEQvlYdhX7MEyj7RqcYjJIDmIghU1IhPi+0EpB4yL0S4JNL0NIydPCnGr22il9oOzYT+0w7C5KCTxbu6lXv9iKiLojP5Kk6u8CSPwkh/wAogmLUovqCgQ6Tt/t/nHn+VZTPm3lzUf2KFX8xSLvkXZ5UlHFM1atq8Nut7/CEhLiezoWSJqgpT0V4Vgav4ks7OOm3mNlPYNEvWqYtczUwANCjmdSQAqjXBtFixeA0q1d6HJ4UkuT0++UFoxPDoNvveGzJQ837Oz8ORMklc+UTWW/GgFrGmsDl4q0eNYHFVZQUCDY0IpuCyg46N7R6PjSBp6hoTY7CSZzpmJ1NYihHkRUQGimzFMsS1uEqDpULP/CeRsQfyjuVMFUrSCn+IhwRvtyctG5uHacuVqcIVpSpi9bE0AUQDXap9YEJVqEuusAkbUSog0F/EPfyiE4wSylcxyySpwLEUYAbMGanU0grFJ1J1SySNYDFv4RQF6E16dYJEorckqoLcgzW9IhkYd0EDSlSFagGIJoQryNi/SsQDHs7lq0lU0AVWAz9RqPxZoY4rJO9nBc5C5gBKpYJGlNuEpIBB9wReIzNXKlpSAHUlJdxSpKqW3SB5w/w+XhShNeYFXAUQdN6AABrs3QbwEEYKUpuMJDMAkcvlaODVYOliN6f5I9okCl6uKosGSze94mSrSeJmenT84QNplhQqnlHaMOmpYA+X1iOXMZRIArf7EThD7kQCamEM9/KE2ZYoBcsCWpZNCUnSEDmokgEORS9zDGbLI6vT7+MQqwgJY0Bbl/uJEZh8OoU4GZjUk/KGCFECpBEQAMHNfJ/pE+oCoeJkanyQSDpeIlYcE7iCu+jFB4iBpklhw/fxjUgqsfiImUkmkdITStIiMSvaOwY40jf3jek7NERNNsfKA9ken1jUZATDkxkZGQibMaNjGRkBAq7+0axnh++kbjIQK3I/eTP6v8A0TCXtf48L/zk/OMjI2ZLngfD/d+UdzfpGRkZErGD/enzV8xBqf3g/pPyjIyIhpm37pH3yhJJ8UbjIURWc3//AKZ/9Cf/AAEDS7f3q/8AARuMjIjLK7q8j843h/3h+9hGRkJDAfvlf0y/nFnX+H72MZGQCcq8UvzgnG+D0HyjIyEyLUeL+76iG4/D5/SMjIBRHM8Pp+ccq8HrGRkSI7leH1jiTf0+sZGRETJ2+9o4lXjIyIgkXjQ3jIyIgbL/AAe8FRkZER//2Q==", trekId: "Everest Base Camp" },
-    { name: "Annapurna Base Camp Trek", duration: "10 Days", desc: "Panoramic mountain views, hot springs", price: "$699", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4z9pPFuYsI6H5QFOnwKIoOhZ7NZ8pqumezg&s", trekId: "Annapurna Base Camp" },
-    { name: "Mardi Himal Trek", duration: "6 Days", desc: "Off the beaten path, pristine nature", price: "$499", img: "https://himalayan-masters.com/wp-content/uploads/2022/09/mardi-himal-trek.webp", trekId: "Mardi Himal" },
-    { name: "Poon Hill Trek", duration: "5 Days", desc: "Sunrise spectacle, rhododendron forest", price: "$399", img: "https://www.himalayanabode.com/wp-content/uploads/2018/01/ghorepai-poonhill.jpg", trekId: "Poon Hill" },
-    { name: "Langtang Valley Trek", duration: "9 Days", desc: "Alpine meadows & glaciers", price: "$599", img: "https://www.magicalsummits.com/wp-content/uploads/2023/02/Langtang-Valley-Trek-1.jpg", trekId: "Langtang Valley" }
-  ];
-  const trekContainer = document.getElementById('trek-container');
-  treks.forEach(t => {
-    const card = document.createElement('div');
-    card.className = 'trek-card fade-up';
-    card.innerHTML = `
-      <div class="trek-img" style="background-image: url('${t.img}');"></div>
-      <div class="trek-info">
-        <h3>${t.name}</h3>
-        <div class="trek-duration"><i class="far fa-clock"></i> ${t.duration}</div>
-        <p>${t.desc}</p>
-        <div class="trek-price">${t.price}</div>
-        <button class="btn-book-card" data-trekname="${t.trekId}">Book Now →</button>
+        <!-- Duplicate the .team-card block above to add more team members -->
       </div>
-    `;
-    trekContainer.appendChild(card);
-  });
+    </div>
+  </section>
 
-  // Regions
-  const regions = [
-    { name: "Everest", img: "https://www.discoveraltitude.com/uploads/media/luxury-ways-to-see-mount-everest/mt-everest-sunset-view.jpg" },
-    { name: "Annapurna", img: "https://www.acethehimalaya.com/wp-content/uploads/2022/08/memories-made-at-abc-during-annapurna-base-camp-trek-600x450.jpg.webp" },
-    { name: "Langtang", img: "https://himalayan-masters.com/wp-content/uploads/2022/09/Langtang-Valley-Trek.webp" },
-    { name: "Mustang", img: "https://www.nepalhightrek.com/wp-content/uploads/2023/10/upper-mustang.jpg" }
-  ];
-  const regionGrid = document.getElementById('regions-grid');
-  regions.forEach(r => {
-    const div = document.createElement('div');
-    div.className = 'region-card fade-up';
-    div.style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('${r.img}')`;
-    div.innerHTML = `<div class="overlay">${r.name}</div>`;
-    regionGrid.appendChild(div);
-  });
+  <!-- ================= DONATION / HUMANITARIAN ================= -->
+  <section class="donation-section" id="support">
+    <div class="donation-bg"></div>
+    <div class="container">
+      <div class="donation-content reveal">
+        <div class="section-label" style="justify-content:center;">Humanitarian Initiative</div>
+        <h2 class="section-title">BEYOND THE MOUNTAINS,<br><span class="yellow">WE CAN CHANGE LIVES.</span></h2>
+        <p class="section-desc" style="margin-top:24px;">At Extreme Adventure, we believe that adventure is not only about reaching the highest summits. It is also about helping others rise.</p>
+        <p class="section-desc" style="margin-top:16px;">Through our humanitarian initiatives and foundation activities in Nepal, we aim to support people and communities facing challenges in education, healthcare, disability support, food security and basic opportunities.</p>
+        <p class="section-desc" style="margin-top:16px;">We believe that even a small contribution can help create meaningful change. Whether you are a mountaineer, an adventure enthusiast or someone who simply wants to help, you can become part of this mission.</p>
+        <p class="section-desc" style="margin-top:16px;">Together, we can take the spirit of adventure beyond the mountains and turn compassion into action.</p>
 
-  // Gallery images (premium)
-  const galleryImgs = [
-    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhx4J6JXOXfahl-Zzzu9V6T_kQcWClHEFOVzCQ3kLQLcBfuLzq9CWHnzbFAV1RnN1Gr-sXwrmbiVrnxrJsRAZl5Rn7c6pv0tYlmCFXl8JBHhyDwlKzWusuLIoBP2mKAlhH-UcmlLcs98Ne8Bd3FpMkG_cXMcS38mEikw32L6gIdecaEARWHIMyiObv_8g/s320/IMG_20260322_135111.jpg.jpeg",
-    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqcMAz-Uq0fTyCwqgS6L4wppNEADoQqTOPuItOeI2WExLs6WUwALLBJNqVKF18bZDK5CwCtdEyUjbJ6Anfuwe6K4yAkavrx5G6oibW4QGykApyV_V5wIEV0qNvD2YBKUEr_Tj99QalA70xVh9AXGiZOJkoRqpbmn4GyCC_LeHb4N5NrnB2lB_zVj9Dmw/s320/logo%20promo2.jpeg",
-    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjOC7T-3EXZO8BL6wVv_rS88XUzPNtE8EUdEZNQOdEJm8UAhBCPVV3Zo_iblVBZj76Fbpde7YKWw2FN86DPU596Et28-wZpgZLnbJlwxzXOr4nvy75T5vBZJ-8QT3d1WRgTnC2A8pX2T43t75x7Gue5XMkrmNZKA-DlGmMTKo514jENN-TekUmlR6GaOw/s320/logo%20promo1.jpeg",
-    "https://www.nepalindependentguide.com/wp-content/uploads/2021/11/Annapurna-base-camp-trek.gif",
-    "https://www.acethehimalaya.com/wp-content/uploads/2024/02/annapurna-base-camp-trek-difficulty.jpg.webp"
-  ];
-  const galleryDiv = document.getElementById('gallery-grid');
-  galleryImgs.forEach(url => {
-    const item = document.createElement('div');
-    item.className = 'gallery-item fade-up';
-    item.style.backgroundImage = `url('${url}')`;
-    item.innerHTML = '<div class="overlay-gallery"></div>';
-    galleryDiv.appendChild(item);
-  });
+        <div class="donation-cta">
+          <button class="btn btn-red" style="font-size:1.1rem; padding:20px 56px;" onclick="openDonation(event)">
+            <i class="fas fa-heart"></i> DONATE NOW
+          </button>
+        </div>
 
-  // Booking system: WhatsApp + mailto
-  const form = document.getElementById('bookingForm');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('fullName').value.trim();
-    const country = document.getElementById('country').value;
-    const trek = document.getElementById('trekSelect').value;
-    const days = document.getElementById('days').value;
-    const groupSize = document.getElementById('groupSize').value;
-    const message = document.getElementById('message').value;
+        <p class="donation-statement">Every contribution matters. Every act of kindness counts.</p>
+        <p class="donation-note">Donations should be directed only through verified foundation payment details. Information about projects and the use of contributions should be published transparently.</p>
+      </div>
+    </div>
+  </section>
 
-    if(!name || !country || !trek || !days || !groupSize) {
-      alert("Please fill all required fields.");
-      return;
-    }
-    const baseMsg = `Hello High on Summit,%0AI am ${name} from ${country}.%0AI want to book ${trek} for ${days} days.%0AGroup size: ${groupSize}.%0AMessage: ${message}`;
-    const waLink = `https://wa.me/9779812345678?text=${baseMsg}`;
-    const mailLink = `mailto:info@highonsummit.com?subject=Trek Inquiry - ${trek}&body=Hello High on Summit,%0AI am ${name} from ${country}.%0AI want to book ${trek} for ${days} days.%0AGroup size: ${groupSize}.%0AMessage: ${message}`;
-    
-    const userChoice = confirm("Choose booking method:\nOK → WhatsApp\nCancel → Email");
-    if(userChoice) {
-      window.open(waLink, '_blank');
-    } else {
-      window.location.href = mailLink;
-    }
-  });
+  <!-- ================= INSTAGRAM ================= -->
+  <section class="section section-dark" id="instagram">
+    <div class="container">
+      <div class="insta-header reveal">
+        <div>
+          <div class="section-label">Social Media</div>
+          <h2 class="section-title">FOLLOW OUR <span class="yellow">JOURNEY</span></h2>
+          <p class="section-desc">Stay connected with the latest mountain stories, expeditions and adventures from around the world.</p>
+        </div>
+        <a href="#" class="btn btn-outline" target="_blank" rel="noopener">
+          <i class="fab fa-instagram"></i> FOLLOW US
+        </a>
+      </div>
 
-  // Dynamic Booking Buttons (cards)
-  document.querySelectorAll('.btn-book-card').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const trekName = btn.getAttribute('data-trekname');
-      const trekSelect = document.getElementById('trekSelect');
-      if(trekSelect) trekSelect.value = trekName;
-      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-    });
-  });
+      <!-- Instagram Feed Placeholder — Replace with real embed/API -->
+      <div class="insta-grid reveal reveal-delay-1" id="instaGrid">
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&q=80" alt="Mountain landscape" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80" alt="Mountain peak" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?w=400&q=80" alt="Climber" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1508873699372-7aeab60b44ab?w=400&q=80" alt="Snow mountain" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=400&q=80" alt="Hiking trail" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?w=400&q=80" alt="Mountain range" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=400&q=80" alt="Mountain sunset" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="insta-item">
+          <img src="https://images.unsplash.com/photo-1508873699372-7aeab60b44ab?w=400&q=80" alt="Adventure" loading="lazy">
+          <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
+        </div>
+      </div>
 
-  // scroll animations observer
-  const faders = document.querySelectorAll('.fade-up');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+      <div style="text-align:center; margin-top:40px;" class="reveal reveal-delay-2">
+        <a href="#" class="btn btn-primary" target="_blank" rel="noopener">
+          <i class="fab fa-instagram"></i> @extreme.adventure
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHATSAPP STORY ================= -->
+  <section class="whatsapp-section" id="whatsapp">
+    <div class="whatsapp-bg"></div>
+    <div class="container">
+      <div class="whatsapp-content reveal">
+        <div class="section-label" style="justify-content:center;">Share Your Story</div>
+        <h2 class="section-title">HAVE A STORY <span class="yellow">TO SHARE?</span></h2>
+        <p style="font-family:var(--font-display); font-size:1.3rem; color:var(--yellow); margin:20px 0 24px; font-weight:600;">EVERY MOUNTAIN HAS A STORY. WE WANT TO HEAR YOURS.</p>
+        <p class="section-desc" style="margin:0 auto 24px;">Have you climbed a mountain? Completed an expedition? Experienced something extraordinary in the Himalayas? Or do you know a mountaineer whose story deserves to be heard?</p>
+        <p class="section-desc" style="margin:0 auto 24px;">Extreme Adventure welcomes stories, photographs, expedition updates, summit achievements and inspiring experiences from climbers and adventure enthusiasts around the world.</p>
+        <p class="section-desc" style="margin:0 auto;">Simply contact us through WhatsApp and share your story with our team. We will review your submission and, where appropriate and with your permission, feature it on our platform.</p>
+
+        <a href="https://wa.me/9779766481043?text=Hello%20Extreme%20Adventure%2C%20I%20would%20like%20to%20share%20my%20mountain%20story." class="whatsapp-btn" target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp"></i> SHARE YOUR STORY ON WHATSAPP
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section section-dark" id="contact">
+    <div class="container">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-label" style="justify-content:center;">Get In Touch</div>
+        <h2 class="section-title">CONNECT WITH <span class="yellow">EXTREME ADVENTURE</span></h2>
+        <p class="section-desc" style="margin:0 auto;">For collaborations, media partnerships, expedition updates, story submissions and general inquiries, get in touch with our team.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal reveal-delay-1">
+          <i class="fas fa-envelope"></i>
+          <h4>Email Us</h4>
+          <p>gaurabpromo@gmail.com</p>
+          <a href="mailto:gaurabpromo@gmail.com" class="btn-sm">SEND EMAIL</a>
+        </div>
+        <div class="contact-card reveal reveal-delay-2">
+          <i class="fab fa-whatsapp"></i>
+          <h4>WhatsApp</h4>
+          <p>+977 9766481043</p>
+          <a href="https://wa.me/9779766481043" class="btn-sm" target="_blank" rel="noopener">MESSAGE US</a>
+        </div>
+        <div class="contact-card reveal reveal-delay-3">
+          <i class="fab fa-instagram"></i>
+          <h4>Instagram</h4>
+          <p>@extreme.adventure</p>
+          <a href="#" class="btn-sm" target="_blank" rel="noopener">FOLLOW US</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon"><i class="fas fa-mountain"></i></div>
+            <div class="logo-text">EXTREME<span>ADVENTURE</span></div>
+          </a>
+          <p>Independent mountain news &amp; expeditions. The world's leading independent source for mountain news &amp; expeditions.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/9779766481043" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#support">Support Us</a></li>
+            <li><a href="#instagram">Instagram</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="mailto:gaurabpromo@gmail.com">Email</a></li>
+            <li><a href="https://wa.me/9779766481043" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Donation Transparency</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 EXTREME ADVENTURE. ALL RIGHTS RESERVED.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Transparency</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DONATION OVERLAY PAGE ================= -->
+  <div class="donation-overlay" id="donationOverlay">
+    <button class="close-btn" onclick="closeDonation()" aria-label="Close donation page"><i class="fas fa-times"></i></button>
+    <div class="donation-page">
+      <div class="section-label">Support Our Cause</div>
+      <h2>SUPPORT OUR <span class="yellow">HUMANITARIAN INITIATIVES</span></h2>
+      <p class="subtitle">Your support can help us create opportunities and bring hope to communities in Nepal.</p>
+
+      <div class="donation-block">
+        <h3>A. About the Foundation</h3>
+        <p><strong>Foundation Name:</strong> <span class="placeholder-value">[FINAL OFFICIAL NAME TO BE PROVIDED]</span></p>
+        <p style="margin-top:12px;"><strong>Registration Details:</strong> <span class="placeholder-value">[TO BE PROVIDED]</span></p>
+        <p style="margin-top:12px;">Extreme Adventure's humanitarian initiatives operate through a registered foundation in Nepal. Our foundation focuses on education, healthcare, disability support, food security and community development in remote mountain regions.</p>
+      </div>
+
+      <div class="donation-block">
+        <h3>B. Bank Transfer Information</h3>
+        <table class="bank-table">
+          <tr><td>Account Holder Name</td><td class="placeholder-value">[TO BE PROVIDED]</td></tr>
+          <tr><td>Bank Name</td><td class="placeholder-value">[TO BE PROVIDED]</td></tr>
+          <tr><td>Account Number</td><td class="placeholder-value">[TO BE PROVIDED]</td></tr>
+          <tr><td>Branch</td><td class="placeholder-value">[TO BE PROVIDED]</td></tr>
+          <tr><td>SWIFT Code</td><td class="placeholder-value">[TO BE PROVIDED]</td></tr>
+          <tr><td>Account Currency</td><td class="placeholder-value">[TO BE PROVIDED]</td></tr>
+          <tr><td>Bank QR Code</td><td class="placeholder-value">[TO BE PROVIDED]</td></tr>
+        </table>
+        <p style="margin-top:16px; font-size:0.85rem; color:var(--grey-dark);">All bank information is editable. Please update this section with verified details before accepting donations.</p>
+      </div>
+
+      <div class="donation-block">
+        <h3>C. How to Donate</h3>
+        <ol>
+          <li>Choose the donation amount you wish to contribute.</li>
+          <li>Transfer your donation using the verified bank details above.</li>
+          <li>Keep your payment confirmation.</li>
+          <li>Contact us through WhatsApp or email if you need assistance.</li>
+          <li>We will provide appropriate confirmation and information about the supported initiative.</li>
+        </ol>
+      </div>
+
+      <div class="donation-block">
+        <h3>D. Transparency — Your Support. Our Responsibility.</h3>
+        <p>We are committed to full transparency. Genuine project photographs, activity updates, donation reports and expenditure information will be published here.</p>
+        <div class="transparency-grid">
+          <div class="transparency-item">
+            <i class="fas fa-chart-bar"></i>
+            <p>Donation reports published regularly</p>
+          </div>
+          <div class="transparency-item">
+            <i class="fas fa-camera"></i>
+            <p>Genuine project photographs</p>
+          </div>
+          <div class="transparency-item">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <p>Expenditure information available</p>
+          </div>
+        </div>
+        <p style="margin-top:24px; font-size:0.85rem; color:var(--grey-dark);">Note: Tax-deductible status is pending verification. Please consult with our team for current information.</p>
+      </div>
+
+      <div style="text-align:center; margin-top:48px;">
+        <a href="https://wa.me/9779766481043?text=Hello%20Extreme%20Adventure%2C%20I%20have%20a%20question%20about%20donating." class="btn btn-red" target="_blank" rel="noopener" style="font-size:1rem;">
+          <i class="fab fa-whatsapp"></i> DONATION INQUIRIES VIA WHATSAPP
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    (function() {
+      'use strict';
+
+      /* ---------- LOADER ---------- */
+      window.addEventListener('load', function() {
+        var loader = document.getElementById('loader');
+        setTimeout(function() {
+          loader.classList.add('hidden');
+        }, 800);
+      });
+
+      /* ---------- NAVBAR SCROLL ---------- */
+      var navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 60) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+      /* ---------- MOBILE MENU ---------- */
+      var hamburger = document.getElementById('hamburger');
+      var navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('open');
+        });
+      });
+
+      /* ---------- REVEAL ON SCROLL ---------- */
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealEls.forEach(function(el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function(el) { el.classList.add('visible'); });
       }
-    });
-  }, { threshold: 0.1 });
-  faders.forEach(el => observer.observe(el));
 
-  // Back to top button
-  const backBtn = document.getElementById('backToTop');
-  window.addEventListener('scroll', () => {
-    if(window.scrollY > 400) backBtn.style.opacity = '1';
-    else backBtn.style.opacity = '0';
-  });
-  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      /* ---------- PARALLAX MOUNTAIN LAYERS ---------- */
+      var layerBack = document.getElementById('layerBack');
+      var layerMid = document.getElementById('layerMid');
+      var layerFront = document.getElementById('layerFront');
 
-  // loader remove
-  window.addEventListener('load', () => {
-    const loader = document.getElementById('loader');
-    loader.style.opacity = '0';
-    setTimeout(() => loader.style.display = 'none', 500);
-    // set visible for already visible items
-    faders.forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight-100) el.classList.add('visible'); });
-  });
-  // Smooth all anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if(targetId === "#" || targetId === "") return;
-      const target = document.querySelector(targetId);
-      if(target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+      if (layerBack && layerMid && layerFront) {
+        window.addEventListener('scroll', function() {
+          var scrollY = window.scrollY;
+          if (scrollY < window.innerHeight * 1.5) {
+            layerBack.style.transform = 'translateY(' + (scrollY * 0.15) + 'px)';
+            layerMid.style.transform = 'translateY(' + (scrollY * 0.25) + 'px)';
+            layerFront.style.transform = 'translateY(' + (scrollY * 0.4) + 'px)';
+          }
+        }, { passive: true });
       }
-    });
-  });
-</script>
+
+      /* ---------- SNOWFALL ---------- */
+      var canvas = document.getElementById('snowCanvas');
+      if (canvas) {
+        var ctx = canvas.getContext('2d');
+        var width, height;
+        var snowflakes = [];
+
+        function resizeCanvas() {
+          width = canvas.width = canvas.offsetWidth;
+          height = canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function Snowflake() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.r = Math.random() * 2.5 + 0.5;
+          this.speed = Math.random() * 0.8 + 0.3;
+          this.drift = Math.random() * 0.5 - 0.25;
+          this.opacity = Math.random() * 0.6 + 0.2;
+        }
+        Snowflake.prototype.update = function() {
+          this.y += this.speed;
+          this.x += this.drift;
+          if (this.y > height + 5) {
+            this.y = -5;
+            this.x = Math.random() * width;
+          }
+          if (this.x > width + 5) this.x = -5;
+          if (this.x < -5) this.x = width + 5;
+        };
+        Snowflake.prototype.draw = function() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,' + this.opacity + ')';
+          ctx.fill();
+        };
+
+        var snowflakeCount = window.innerWidth < 768 ? 60 : 120;
+        for (var i = 0; i < snowflakeCount; i++) {
+          snowflakes.push(new Snowflake());
+        }
+
+        var snowAnimFrame = null;
+        function animateSnow() {
+          ctx.clearRect(0, 0, width, height);
+          for (var i = 0; i < snowflakes.length; i++) {
+            snowflakes[i].update();
+            snowflakes[i].draw();
+          }
+          snowAnimFrame = requestAnimationFrame(animateSnow);
+        }
+
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          animateSnow();
+        }
+
+        if ('IntersectionObserver' in window) {
+          var heroObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                if (!snowAnimFrame) animateSnow();
+              } else {
+                if (snowAnimFrame) {
+                  cancelAnimationFrame(snowAnimFrame);
+                  snowAnimFrame = null;
+                }
+              }
+            });
+          }, { threshold: 0.05 });
+          heroObserver.observe(document.querySelector('.hero'));
+        }
+      }
+
+      /* ---------- SMOOTH SCROLL ---------- */
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          var targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          var target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            var offset = target.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: offset, behavior: 'smooth' });
+          }
+        });
+      });
+
+      /* ---------- DONATION OVERLAY ---------- */
+      window.openDonation = function(e) {
+        if (e) e.preventDefault();
+        var overlay = document.getElementById('donationOverlay');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+      window.closeDonation = function() {
+        var overlay = document.getElementById('donationOverlay');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      document.getElementById('donationOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeDonation();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeDonation();
+      });
+
+      /* ---------- INSTAGRAM ITEM CLICK ---------- */
+      document.querySelectorAll('.insta-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+          window.open('https://www.instagram.com/', '_blank');
+        });
+      });
+
+    })();
+  </script>
 </body>
 </html>
