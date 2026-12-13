@@ -181,7 +181,6 @@
       z-index: 0;
     }
 
-    /* Parallax mountain layers built with CSS clip-path (no broken SVGs) */
     .mountain-layer {
       position: absolute;
       bottom: 0;
@@ -551,7 +550,7 @@
       width: 200px;
       height: 260px;
       border-radius: 4px;
-      background: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGJ7G2W2N3hy2w3Nomg4T4-Gkg0tcZogWWd2HszRzEjOMvgYhUfxY3Zy5TC6z5dlqzrohrVnteCuQDRoFijYfU3Eei_5k2-jSSdXDYV2g1gL1XwuHvUmqx5bjdnYRo8jiSdu0TiyJ7vOuu2JZmUlWPJPjj_D4e50uRRKt6OuhGXV0iWhfmqChk25cMRQ/s1600/769804094_17969872956128190_3412442921904484236_n.jpg') center/cover no-repeat;
+      background: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80') center/cover no-repeat;
       border: 4px solid var(--charcoal);
       box-shadow: 0 20px 60px rgba(0,0,0,0.6);
     }
@@ -579,6 +578,7 @@
       position: relative;
       border: 3px solid transparent;
       transition: border-color var(--transition), box-shadow var(--transition);
+      background: var(--charcoal);
     }
     .team-card:hover .team-photo {
       border-color: var(--yellow);
@@ -642,7 +642,7 @@
     .donation-bg {
       position: absolute;
       inset: 0;
-      background: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGJ7G2W2N3hy2w3Nomg4T4-Gkg0tcZogWWd2HszRzEjOMvgYhUfxY3Zy5TC6z5dlqzrohrVnteCuQDRoFijYfU3Eei_5k2-jSSdXDYV2g1gL1XwuHvUmqx5bjdnYRo8jiSdu0TiyJ7vOuu2JZmUlWPJPjj_D4e50uRRKt6OuhGXV0iWhfmqChk25cMRQ/s1600/769804094_17969872956128190_3412442921904484236_n.jpg') center/cover no-repeat;
+      background: url('https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=1600&q=80') center/cover no-repeat;
       filter: brightness(0.25);
       z-index: 0;
     }
@@ -806,7 +806,7 @@
     }
 
     /* ============================================================
-       INSTAGRAM SECTION
+       INSTAGRAM SECTION — LIVE LINK
     ============================================================ */
     .insta-header {
       display: flex;
@@ -850,6 +850,25 @@
       color: var(--white);
     }
     .insta-item:hover .overlay-icon { opacity: 1; }
+    .insta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-alt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--grey);
+      background: var(--charcoal);
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-top: 32px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .insta-badge:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+    .insta-badge i { font-size: 1rem; }
 
     /* ============================================================
        WHATSAPP SECTION
@@ -1215,12 +1234,10 @@
       </div>
     </div>
 
-    <!-- Mountain parallax layers -->
     <div class="mountain-layer layer-back" id="layerBack"></div>
     <div class="mountain-layer layer-mid" id="layerMid"></div>
     <div class="mountain-layer layer-front" id="layerFront"></div>
 
-    <!-- Climber -->
     <div class="climber">
       <svg viewBox="0 0 30 50" xmlns="http://www.w3.org/2000/svg">
         <circle cx="15" cy="8" r="5" fill="#000"/>
@@ -1232,10 +1249,8 @@
       </svg>
     </div>
 
-    <!-- Snow canvas -->
     <canvas class="snow-canvas" id="snowCanvas"></canvas>
 
-    <!-- Hero content -->
     <div class="hero-content">
       <div class="hero-badge">Independent Mountain Media</div>
       <h1 class="hero-title">
@@ -1306,13 +1321,13 @@
         <!-- Founder -->
         <div class="team-card reveal reveal-delay-1">
           <div class="team-photo">
-            <div class="placeholder-avatar"><i class="fas fa-user"></i></div>
-          </div>
+  <img src="founder.jpg" alt="Gaurab Sapkota">
+</div>
           <div class="team-name">GAURAB SAPKOTA</div>
           <div class="team-role">Founder &amp; Editor</div>
           <p class="team-bio">Founder of Extreme Adventure, passionate about mountaineering, mountain storytelling and connecting the global adventure community. Dedicated to highlighting the people, achievements and stories that make the mountains extraordinary.</p>
           <div class="team-social">
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
         <!-- Duplicate the .team-card block above to add more team members -->
@@ -1353,50 +1368,50 @@
           <h2 class="section-title">FOLLOW OUR <span class="yellow">JOURNEY</span></h2>
           <p class="section-desc">Stay connected with the latest mountain stories, expeditions and adventures from around the world.</p>
         </div>
-        <a href="#" class="btn btn-outline" target="_blank" rel="noopener">
+        <a href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener" class="btn btn-outline">
           <i class="fab fa-instagram"></i> FOLLOW US
         </a>
       </div>
 
-      <!-- Instagram Feed Placeholder — Replace with real embed/API -->
+      <!-- Instagram Feed Preview — clicking any item opens your live profile -->
       <div class="insta-grid reveal reveal-delay-1" id="instaGrid">
-        <div class="insta-item">
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&q=80" alt="Mountain landscape" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
-        <div class="insta-item">
+        </a>
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80" alt="Mountain peak" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
-        <div class="insta-item">
+        </a>
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?w=400&q=80" alt="Climber" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
-        <div class="insta-item">
+        </a>
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1508873699372-7aeab60b44ab?w=400&q=80" alt="Snow mountain" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
-        <div class="insta-item">
+        </a>
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=400&q=80" alt="Hiking trail" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
-        <div class="insta-item">
+        </a>
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?w=400&q=80" alt="Mountain range" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
-        <div class="insta-item">
+        </a>
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=400&q=80" alt="Mountain sunset" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
-        <div class="insta-item">
+        </a>
+        <a class="insta-item" href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">
           <img src="https://images.unsplash.com/photo-1508873699372-7aeab60b44ab?w=400&q=80" alt="Adventure" loading="lazy">
           <div class="overlay-icon"><i class="fab fa-instagram"></i></div>
-        </div>
+        </a>
       </div>
 
       <div style="text-align:center; margin-top:40px;" class="reveal reveal-delay-2">
-        <a href="#" class="btn btn-primary" target="_blank" rel="noopener">
-          <i class="fab fa-instagram"></i> @extreme.adventure
+        <a href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener" class="insta-badge">
+          <i class="fab fa-instagram"></i> @extremeadventureos — Follow on Instagram
         </a>
       </div>
     </div>
@@ -1446,8 +1461,8 @@
         <div class="contact-card reveal reveal-delay-3">
           <i class="fab fa-instagram"></i>
           <h4>Instagram</h4>
-          <p>@extreme.adventure</p>
-          <a href="#" class="btn-sm" target="_blank" rel="noopener">FOLLOW US</a>
+          <p>@extremeadventureos</p>
+          <a href="https://www.instagram.com/extremeadventureos/" class="btn-sm" target="_blank" rel="noopener">FOLLOW US</a>
         </div>
       </div>
     </div>
@@ -1465,7 +1480,7 @@
           </a>
           <p>Independent mountain news &amp; expeditions. The world's leading independent source for mountain news &amp; expeditions.</p>
           <div class="footer-social">
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.instagram.com/extremeadventureos/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
             <a href="https://wa.me/9779766481043" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
             <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
           </div>
@@ -1486,7 +1501,7 @@
           <ul>
             <li><a href="mailto:gaurabpromo@gmail.com">Email</a></li>
             <li><a href="https://wa.me/9779766481043" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.instagram.com/extremeadventureos/" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1752,13 +1767,6 @@
       });
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') closeDonation();
-      });
-
-      /* ---------- INSTAGRAM ITEM CLICK ---------- */
-      document.querySelectorAll('.insta-item').forEach(function(item) {
-        item.addEventListener('click', function() {
-          window.open('https://www.instagram.com/extremeadventureos/', '_blank');
-        });
       });
 
     })();
